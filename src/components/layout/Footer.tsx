@@ -89,12 +89,12 @@ export function Footer() {
               ))}
               <div className="flex flex-wrap gap-4 pt-1">
                 <a
-                  href="https://www.woodmarksurfaces.in"
+                  href="https://woodmarksurfaces.com/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 font-medium text-[#7e5b24] hover:underline hover:underline-offset-4"
                 >
-                  www.woodmarksurfaces.in <ExternalLink size={11} aria-hidden="true" />
+                  www.woodmarksurfaces.com <ExternalLink size={11} aria-hidden="true" />
                 </a>
                 <a
                   href="https://www.kiwaad.com"

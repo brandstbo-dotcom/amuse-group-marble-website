@@ -31,8 +31,8 @@ export const SITE_INFO = {
   subTagline: "Strategic Sourcing Journey",
   email: "info@amusegroup.in",
   phones: ["+91 7550171123", "+91 9999171333", "+91 9999014334"],
-  websites: ["https://www.woodmarksurfaces.in", "https://www.kiwaad.com"],
-  url: "https://www.woodmarksurfaces.in",
+  websites: ["https://woodmarksurfaces.com", "https://www.kiwaad.com"],
+  url: "https://woodmarksurfaces.com",
   presenceCountries: [
     "India",
     "China",
