@@ -1,0 +1,663 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-plus-jakarta), "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* White & 24K Gold Calacatta Marble Atelier Palette */
+  --color-canvas: #fdfbf7;
+  --color-paper: #ffffff;
+  --color-alabaster: #fcfaf4;
+  --color-stone: #f8f3e8;
+  --color-stone-deep: #ede2cc;
+  --color-ink: #16110a;
+  --color-ink-body: #3e372e;
+  --color-ink-muted: #665c4e;
+  --color-bronze: #996d1e;
+  --color-bronze-soft: #d4a644;
+
+  /* 24K Champagne Gold & Polished Marble Tokens */
+  --color-gold-bright: #fff0c2;
+  --color-gold: #deb253;
+  --color-gold-deep: #9c6c18;
+  --color-marble-edge: #d8c7a3;
+
+  --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-expo: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+:root {
+  color-scheme: light;
+  --hairline: rgba(176, 134, 52, 0.2);
+  --hairline-strong: rgba(176, 134, 52, 0.38);
+  --bronze-hairline: rgba(186, 140, 48, 0.42);
+  --shadow-card:
+    0 1px 2px rgba(42, 30, 12, 0.04),
+    0 18px 42px -28px rgba(96, 68, 18, 0.22);
+  --shadow-elevated:
+    0 2px 8px rgba(42, 30, 12, 0.06),
+    0 30px 64px -30px rgba(108, 76, 20, 0.28);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #fdfbf7;
+  color: #16110a;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: transparent;
+  color: #16110a;
+  min-height: 100svh;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* Fixed luminous White & 24K Gold Calacatta Marble architectural background (GPU-safe on iOS) */
+.calacatta-marble-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-color: #fdfbf7;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 252, 245, 0.08) 48%,
+      rgba(252, 246, 232, 0.2) 100%
+    ),
+    var(--tex-marble-bg, url("/textures/calacatta-gold-bg.webp"));
+  background-repeat: no-repeat, repeat;
+  background-size: 100% 100%, 560px 532px;
+  background-position: center top, center top;
+  transform: translateZ(0);
+}
+
+@media (min-width: 1024px) {
+  .calacatta-marble-canvas {
+    background-size: 100% 100%, 740px 703px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .calacatta-marble-canvas {
+    background-size: 100% 100%, 920px 874px;
+  }
+}
+
+/* Real-time spring-damped 3D studio tungsten-gold caustic spotlight across the marble canvas */
+.marble-cursor-caustic {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      280px circle at var(--mx, 50%) var(--my, 35%),
+      rgba(255, 226, 138, 0.3) 0%,
+      rgba(232, 182, 74, 0.13) 44%,
+      transparent 74%
+    ),
+    radial-gradient(
+      640px circle at var(--mx, 50%) var(--my, 35%),
+      rgba(218, 168, 64, 0.1) 0%,
+      rgba(255, 246, 218, 0.06) 46%,
+      transparent 76%
+    );
+  transition: opacity 280ms ease;
+  will-change: opacity;
+}
+
+/* Refined champagne-gold architectural scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #faf6ed;
+  border-left: 1px solid rgba(186, 140, 48, 0.12);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #dfbb68, #b8872c);
+  border: 2px solid #faf6ed;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #c9993a, #8d6319);
+}
+
+::selection {
+  background: rgba(212, 164, 62, 0.28);
+  color: #16110a;
+}
+
+/* =====================================================================
+   PORCELAIN MARBLE SURFACES & 3D-LIT ARCHITECTURAL CARDS
+   Inside @layer components so Tailwind v4 utilities always take priority.
+   ===================================================================== */
+
+@layer components {
+  .surface-gallery {
+    background-color: rgba(255, 255, 255, 0.91);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  .surface-stone {
+    background-color: rgba(252, 248, 238, 0.9);
+  }
+
+  .surface-band {
+    background-color: rgba(255, 253, 248, 0.72);
+    border-top: 1px solid rgba(190, 146, 56, 0.22);
+    border-bottom: 1px solid rgba(190, 146, 56, 0.22);
+  }
+
+  .gallery-card {
+    position: relative;
+    border: 1px solid rgba(188, 144, 56, 0.24);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.96),
+      var(--shadow-card);
+    transition:
+      border-color 220ms ease,
+      box-shadow 240ms ease;
+  }
+
+  .gallery-card-elevated {
+    position: relative;
+    border: 1px solid rgba(194, 148, 56, 0.32);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.98),
+      var(--shadow-elevated);
+    transition:
+      border-color 220ms ease,
+      box-shadow 240ms ease;
+  }
+
+  /* Subtle live cursor-reactive golden porcelain specular gloss on hovered cards */
+  @media (hover: hover) and (pointer: fine) {
+    .gallery-card:not(:has(iframe))::after,
+    .gallery-card-elevated:not(:has(iframe))::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 30;
+      opacity: var(--lit, 0);
+      background: radial-gradient(
+        420px circle at var(--lx, 50%) var(--ly, 50%),
+        rgba(255, 232, 168, 0.22) 0%,
+        rgba(218, 168, 66, 0.08) 38%,
+        transparent 68%
+      );
+      box-shadow: inset 0 0 0 1px rgba(214, 164, 62, 0.42);
+      transition: opacity 260ms ease;
+    }
+
+    .gallery-card:hover,
+    .gallery-card-elevated:hover {
+      border-color: rgba(198, 150, 52, 0.5);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.98),
+        0 18px 46px -22px rgba(152, 108, 22, 0.3),
+        0 0 0 1px rgba(224, 180, 82, 0.16);
+    }
+  }
+
+  .gallery-input {
+    background-color: rgba(252, 249, 242, 0.92);
+    border: 1px solid rgba(180, 138, 52, 0.26);
+    color: #16110a;
+    font-size: 16px; /* Prevents iOS Safari auto-zoom on focus */
+    line-height: 1.45;
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  @media (min-width: 640px) {
+    .gallery-input {
+      font-size: 0.9375rem;
+    }
+  }
+
+  .gallery-input::placeholder {
+    color: #847a6b;
+  }
+
+  .gallery-input:focus {
+    background-color: #ffffff;
+    border-color: #b88424;
+    box-shadow: 0 0 0 3px rgba(212, 164, 62, 0.22);
+    outline: none;
+  }
+
+  .hairline-rule {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(
+      90deg,
+      rgba(196, 150, 54, 0.46) 0%,
+      rgba(218, 178, 86, 0.24) 68%,
+      transparent 100%
+    );
+  }
+
+  .eyebrow-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #946819;
+  }
+
+  .eyebrow-label::before {
+    content: "";
+    display: inline-block;
+    width: 1.9rem;
+    height: 1.5px;
+    background: linear-gradient(90deg, #b88424, #ecc66e);
+    flex-shrink: 0;
+  }
+
+  /* ===================================================================
+     SCULPTED 24K CHAMPAGNE-GOLD & WHITE CALACATTA MARBLE 3D-LIT CONTROLS
+     Real-time cursor-tracked specular lighting, metallic sheen & 3D tilt.
+     =================================================================== */
+
+  /* PRIMARY CTA: Forged 24K Brushed Champagne-Gold 3D Sculpted Bar */
+  .wood-btn-primary {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 44px;
+    color: #181104;
+    font-weight: 700;
+    letter-spacing: 0.012em;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    background-color: #deb354;
+    background-image:
+      linear-gradient(
+        var(--light-deg, 132deg),
+        #fff4cf 0%,
+        #efc86c 26%,
+        #c7912c 58%,
+        #e8be62 84%,
+        #fff1c4 100%
+      );
+    border: 1px solid rgba(154, 108, 22, 0.72);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 254, 245, 0.92),
+      inset 0 -2px 5px rgba(122, 78, 12, 0.42),
+      0 3.5px 0 #8a5f16,
+      0 14px 30px -10px rgba(154, 106, 18, 0.48);
+    transform: perspective(720px) translateY(0) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition:
+      transform 170ms var(--ease-out-expo),
+      box-shadow 180ms var(--ease-out-expo),
+      filter 180ms ease;
+  }
+
+  /* Live cursor-tracked blazing white-gold Fresnel spotlight on 24K gold face */
+  .wood-btn-primary::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 1;
+    opacity: var(--lit, 0);
+    background: radial-gradient(
+      135px circle at var(--lx, 50%) var(--ly, 50%),
+      rgba(255, 255, 255, 0.88) 0%,
+      rgba(255, 241, 188, 0.42) 38%,
+      transparent 72%
+    );
+    mix-blend-mode: overlay;
+    transition: opacity 200ms ease;
+  }
+
+  /* Diagonal prism specular light ribbon sweep */
+  .wood-btn-primary::after {
+    content: "";
+    position: absolute;
+    top: -40%;
+    left: -75%;
+    width: 52%;
+    height: 180%;
+    pointer-events: none;
+    z-index: 2;
+    background: linear-gradient(
+      105deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.14) 36%,
+      rgba(255, 255, 255, 0.78) 50%,
+      rgba(255, 246, 208, 0.18) 64%,
+      transparent 100%
+    );
+    transform: skewX(-22deg) translateX(0);
+    transition: transform 620ms var(--ease-out-expo);
+  }
+
+  .wood-btn-primary > * {
+    position: relative;
+    z-index: 3;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .wood-btn-primary:hover {
+      transform: perspective(720px) translateY(-2.5px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      filter: brightness(1.06) saturate(1.05);
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 250, 0.98),
+        inset 0 -2px 5px rgba(122, 78, 12, 0.38),
+        0 5.5px 0 #8a5f16,
+        0 20px 38px -10px rgba(176, 122, 22, 0.58),
+        0 0 28px -4px rgba(232, 182, 72, 0.65);
+    }
+
+    .wood-btn-primary:hover::after {
+      transform: skewX(-22deg) translateX(360%);
+    }
+  }
+
+  .wood-btn-primary:active {
+    transform: perspective(720px) translateY(2px) rotateX(0deg) rotateY(0deg);
+    box-shadow:
+      inset 0 2px 6px rgba(102, 64, 10, 0.52),
+      0 1px 0 #8a5f16,
+      0 6px 14px -6px rgba(154, 106, 18, 0.42);
+  }
+
+  /* SECONDARY CTA: Polished White & Gold Calacatta Marble 3D Carved Plaque */
+  .wood-btn-secondary {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    color: #191208;
+    font-weight: 600;
+    letter-spacing: 0.008em;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    background-color: #fdfbf6;
+    background-image:
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(255, 251, 240, 0.44) 55%,
+        rgba(232, 206, 148, 0.36) 100%
+      ),
+      var(--tex-marble-bg, url("/textures/calacatta-gold-bg.webp"));
+    background-size: 100% 100%, 340px 323px;
+    background-repeat: no-repeat, repeat;
+    border: 1.5px solid rgba(196, 148, 52, 0.68);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.98),
+      inset 0 -2px 5px rgba(168, 128, 48, 0.22),
+      0 3px 0 #c6ab76,
+      0 12px 26px -12px rgba(118, 86, 26, 0.3);
+    transform: perspective(720px) translateY(0) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition:
+      transform 170ms var(--ease-out-expo),
+      box-shadow 180ms var(--ease-out-expo),
+      border-color 180ms ease;
+  }
+
+  .wood-btn-secondary::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 1;
+    opacity: var(--lit, 0);
+    background: radial-gradient(
+      140px circle at var(--lx, 50%) var(--ly, 50%),
+      rgba(255, 240, 186, 0.72) 0%,
+      rgba(222, 174, 68, 0.24) 44%,
+      transparent 74%
+    );
+    transition: opacity 200ms ease;
+  }
+
+  .wood-btn-secondary::after {
+    content: "";
+    position: absolute;
+    top: -40%;
+    left: -75%;
+    width: 48%;
+    height: 180%;
+    pointer-events: none;
+    z-index: 2;
+    background: linear-gradient(
+      105deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.35) 40%,
+      rgba(255, 244, 200, 0.9) 52%,
+      rgba(255, 255, 255, 0.2) 66%,
+      transparent 100%
+    );
+    transform: skewX(-22deg) translateX(0);
+    transition: transform 620ms var(--ease-out-expo);
+  }
+
+  .wood-btn-secondary > * {
+    position: relative;
+    z-index: 3;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .wood-btn-secondary:hover {
+      transform: perspective(720px) translateY(-2.5px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      border-color: rgba(188, 136, 36, 0.95);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        inset 0 -2px 5px rgba(168, 128, 48, 0.2),
+        0 5px 0 #c6ab76,
+        0 18px 34px -12px rgba(146, 104, 24, 0.42),
+        0 0 24px -4px rgba(226, 178, 74, 0.48);
+    }
+
+    .wood-btn-secondary:hover::after {
+      transform: skewX(-22deg) translateX(360%);
+    }
+  }
+
+  .wood-btn-secondary:active {
+    transform: perspective(720px) translateY(2px) rotateX(0deg) rotateY(0deg);
+    box-shadow:
+      inset 0 2px 5px rgba(142, 102, 28, 0.32),
+      0 1px 0 #c6ab76,
+      0 6px 12px -6px rgba(118, 86, 26, 0.26);
+  }
+
+  /* INTERACTIVE 3D SELECTOR TABS: Carved White Calacatta Marble Tile -> Illuminated 24K Gold Slab */
+  .wood-tab-3d {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    cursor: pointer;
+    min-height: 44px;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    color: #191208;
+    background-color: #ffffff;
+    background-image:
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.78) 0%,
+        rgba(254, 250, 240, 0.58) 60%,
+        rgba(238, 220, 178, 0.42) 100%
+      ),
+      var(--tex-marble-bg, url("/textures/calacatta-gold-bg.webp"));
+    background-size: 100% 100%, 340px 323px;
+    background-repeat: no-repeat, repeat;
+    border: 1px solid rgba(190, 146, 56, 0.44);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.98),
+      inset 0 -2px 4px rgba(168, 128, 52, 0.16),
+      0 2.5px 0 #d5c198,
+      0 10px 20px -14px rgba(112, 82, 22, 0.28);
+    transform: perspective(720px) translateY(0) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition:
+      transform 170ms var(--ease-out-expo),
+      box-shadow 180ms var(--ease-out-expo),
+      border-color 180ms ease,
+      color 180ms ease,
+      filter 180ms ease;
+  }
+
+  .wood-tab-3d::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 1;
+    opacity: var(--lit, 0);
+    background: radial-gradient(
+      145px circle at var(--lx, 50%) var(--ly, 50%),
+      rgba(255, 242, 192, 0.78) 0%,
+      rgba(224, 174, 68, 0.26) 44%,
+      transparent 74%
+    );
+    transition: opacity 200ms ease;
+  }
+
+  .wood-tab-3d::after {
+    content: "";
+    position: absolute;
+    top: -40%;
+    left: -75%;
+    width: 45%;
+    height: 180%;
+    pointer-events: none;
+    z-index: 2;
+    background: linear-gradient(
+      105deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.28) 40%,
+      rgba(255, 248, 214, 0.85) 52%,
+      rgba(255, 255, 255, 0.16) 66%,
+      transparent 100%
+    );
+    transform: skewX(-22deg) translateX(0);
+    transition: transform 600ms var(--ease-out-expo);
+  }
+
+  .wood-tab-3d > * {
+    position: relative;
+    z-index: 3;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .wood-tab-3d:hover:not([data-active="true"]) {
+      transform: perspective(720px) translateY(-2.5px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      border-color: rgba(196, 144, 38, 0.86);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        inset 0 -2px 4px rgba(168, 128, 52, 0.18),
+        0 4.5px 0 #cbb280,
+        0 16px 28px -12px rgba(146, 102, 20, 0.36),
+        0 0 22px -6px rgba(226, 176, 68, 0.45);
+    }
+
+    .wood-tab-3d:hover::after {
+      transform: skewX(-22deg) translateX(360%);
+    }
+  }
+
+  /* Active Selected Tab: Sculpted 24K Brushed Champagne-Gold Metallic Plaque */
+  .wood-tab-3d[data-active="true"] {
+    color: #171004;
+    background-color: #e4ba5d;
+    background-image:
+      linear-gradient(
+        var(--light-deg, 134deg),
+        #fff3ca 0%,
+        #eec66a 32%,
+        #ca942e 68%,
+        #f2d27f 100%
+      );
+    border-color: rgba(154, 106, 20, 0.88);
+    transform: perspective(720px) translateY(0.5px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    box-shadow:
+      inset 0 1.5px 0 rgba(255, 254, 245, 0.94),
+      inset 0 -2px 5px rgba(124, 80, 12, 0.4),
+      0 2.5px 0 #8f6416,
+      0 14px 28px -10px rgba(162, 114, 20, 0.48),
+      0 0 24px -6px rgba(226, 174, 62, 0.56);
+  }
+
+  .wood-tab-3d[data-active="true"]::before {
+    mix-blend-mode: overlay;
+  }
+
+  .wood-tab-3d:active {
+    transform: perspective(720px) translateY(2px) rotateX(0deg) rotateY(0deg);
+  }
+}
+
+/* Keep display serif numerals aligned crisply on the architectural baseline */
+.font-display {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+section[id] {
+  scroll-margin-top: 76px;
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid #b88424;
+  outline-offset: 3px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marble-cursor-caustic {
+    display: none;
+  }
+  .wood-btn-primary,
+  .wood-btn-secondary,
+  .wood-tab-3d,
+  .gallery-card,
+  .gallery-card-elevated {
+    transition: opacity 150ms ease, border-color 150ms ease;
+    transform: none !important;
+  }
+  .wood-btn-primary::after,
+  .wood-btn-secondary::after,
+  .wood-tab-3d::after {
+    display: none;
+  }
+}
