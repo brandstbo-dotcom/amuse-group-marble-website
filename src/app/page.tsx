@@ -4,6 +4,7 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { ClientsMarquee } from "@/components/sections/ClientsMarquee";
 import { DivisionsShowcase } from "@/components/sections/DivisionsShowcase";
+import { CatalogsSection } from "@/components/sections/CatalogsSection";
 import { CraftEngineeringSection } from "@/components/sections/CraftEngineeringSection";
 import { SignatureGallerySection } from "@/components/sections/SignatureGallerySection";
 import { FactoriesSection } from "@/components/sections/FactoriesSection";
@@ -16,7 +17,7 @@ export default function HomePage() {
     <>
       {/* Fixed luminous White & 24K Gold Calacatta Marble architectural background */}
       <div aria-hidden="true" className="calacatta-marble-canvas" />
-      {/* Global 3D cursor-reactive studio light caustic & realistic specular physics engine */}
+      {/* Per-button & 3D-tab cursor specular shine physics */}
       <MarbleSpecularField />
 
       <a
@@ -32,6 +33,7 @@ export default function HomePage() {
         <AboutSection />
         <ClientsMarquee />
         <DivisionsShowcase />
+        <CatalogsSection />
         <CraftEngineeringSection />
         <SignatureGallerySection />
         <FactoriesSection />

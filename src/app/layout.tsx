@@ -30,43 +30,45 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_INFO.url),
   title: {
-    default: "Amuse Group | White & Gold Marble Edition — Luxury Marble, Modular Doors & Bespoke Interiors",
-    template: "%s | Amuse Group — Marble Edition",
+    default: "Amuse Group | Luxury Imported Marble, Modular Doors, Furnitures & Strategic Sourcing",
+    template: "%s | Amuse Group",
   },
   description:
-    "Amuse Group (Amuse International) — India's trusted strategic sourcing partner for imported Italian & exotic marble, CNC Cut-to-Size stone, pre-assembled modular wooden doors, European kitchens, luxury wardrobes, engineered wooden flooring, architectural signage, chandeliers, and facade systems.",
+    "Amuse Group (Amuse International Pvt. Ltd.) — Global strategic sourcing partner for imported Italian & exotic marble, CNC Cut-to-Size stone, pre-assembled modular wooden doors, European kitchens, luxury wardrobes, engineered wooden flooring, architectural signage, strategic sourced products, outdoors & indoor furnitures, and 360° advertisement services.",
   keywords: [
     "Amuse Group",
     "Amuse International",
-    "luxury architectural materials India",
-    "imported exotic marble India",
-    "Italian marble supplier Delhi NCR",
+    "luxury architectural materials",
+    "imported exotic marble",
+    "Italian marble supplier",
     "Cut to Size marble CNC Chittorgarh",
-    "Botticino marble slabs India",
-    "pre-assembled modular wooden doors India",
+    "Botticino marble slabs",
+    "pre-assembled modular wooden doors",
     "A-Muse modular door system",
     "KIWAAD wooden doors",
-    "WPC HPL LVL veneer doors Faridabad",
-    "bespoke European kitchen cabinets India",
-    "luxury walk-in wardrobes Gurgaon",
-    "engineered wooden flooring India",
+    "WPC HPL LVL veneer doors",
+    "bespoke European kitchen cabinets",
+    "luxury walk-in wardrobes",
+    "engineered wooden flooring",
     "solid hardwood and SPC wooden flooring",
-    "architectural wayfinding signage India",
-    "custom hotel lobby chandeliers India",
-    "premium architectural door hardware brass",
-    "FRP terracotta aluminium facade systems India",
-    "Quick Fix modular facade cladding",
-    "outdoor teak resort furniture India",
-    "PU cornices and mouldings India",
-    "Clapa Floor Master laser screeding India",
-    "luxury building materials Faridabad Gurgaon",
-    "DLF Emaar Oberoi architectural supplier",
+    "architectural wayfinding signage",
+    "strategic sourced architectural products",
+    "bespoke hotel chandeliers lighting",
+    "outdoors and indoor furnitures",
+    "modern poolside collections",
+    "Papersip advertisement services OOH DOOH",
+    "Woodmark Surfaces",
   ],
   authors: [{ name: "Amuse Group — Amuse International Pvt. Ltd." }],
   creator: "Amuse Group",
   publisher: "Amuse Group",
+  referrer: "strict-origin-when-cross-origin",
   alternates: {
     canonical: "/",
+  },
+  icons: {
+    icon: asset("/icon.png"),
+    apple: asset("/icon.png"),
   },
   appleWebApp: {
     capable: true,
@@ -80,22 +82,22 @@ export const metadata: Metadata = {
     siteName: "Amuse Group",
     title: "Amuse Group | Building Tomorrow's Luxury Today",
     description:
-      "Strategic sourcing of rare imported marble, modular wooden doors, bespoke kitchens, wardrobes, engineered flooring, signage, lighting & facades across 8 nations.",
+      "Strategic sourcing of rare imported marble, modular wooden doors, bespoke kitchens, wardrobes, engineered wooden flooring, signage, strategic products, furnitures & advertisement services across 8 nations.",
     images: [
       {
-        url: "/images/hero-poster.webp",
+        url: asset("/images/hero-poster.webp"),
         width: 1408,
         height: 768,
-        alt: "Amuse Group luxury walnut and marble grand architectural interior",
+        alt: "Amuse Group luxury architectural grand interior",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Amuse Group | Luxury Marble, Modular Doors & Bespoke Interiors",
+    title: "Amuse Group | Luxury Marble, Modular Doors, Furnitures & Strategic Sourcing",
     description:
-      "Trusted by DLF, Emaar, Oberoi, The Leela, Godrej & M3M. Explore our interactive 3D architectural material atelier.",
-    images: ["/images/hero-poster.webp"],
+      "Trusted by global dealers, developers & hospitality leaders across 8 nations. Explore our interactive 3D architectural material studio and PDF catalogs.",
+    images: [asset("/images/hero-poster.webp")],
   },
   robots: {
     index: true,
@@ -122,8 +124,8 @@ function StructuredData() {
         url: SITE_INFO.url,
         logo: `${SITE_INFO.url}/images/amuse-logo.webp`,
         email: SITE_INFO.email,
-        telephone: SITE_INFO.phones[0],
-        sameAs: SITE_INFO.websites,
+        telephone: "+91-9958797259",
+        sameAs: SITE_INFO.websites.map((w) => w.href),
         slogan: SITE_INFO.tagline,
         areaServed: SITE_INFO.presenceCountries,
       },
@@ -133,7 +135,7 @@ function StructuredData() {
         name: "Amuse Group — Head Office Faridabad",
         parentOrganization: { "@id": `${SITE_INFO.url}/#organization` },
         image: `${SITE_INFO.url}/images/hero-poster.webp`,
-        telephone: "+91-7550171123",
+        telephone: "+91-9958797259",
         email: SITE_INFO.email,
         address: {
           "@type": "PostalAddress",
@@ -156,36 +158,14 @@ function StructuredData() {
         },
       },
       {
-        "@type": "HomeAndConstructionBusiness",
-        "@id": `${SITE_INFO.url}/#gurgaon-office`,
-        name: "Amuse Group — Registered Office Gurugram",
-        parentOrganization: { "@id": `${SITE_INFO.url}/#organization` },
-        image: `${SITE_INFO.url}/images/hero-poster.webp`,
-        telephone: "+91-9999171333",
-        email: SITE_INFO.email,
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: "Unit No. 1, Near KIIT College, Bhadkni, Maruti Kunj",
-          addressLocality: "Gurugram",
-          addressRegion: "Haryana",
-          postalCode: "122102",
-          addressCountry: "IN",
-        },
-        geo: {
-          "@type": "GeoCoordinates",
-          latitude: 28.3302,
-          longitude: 77.0875,
-        },
-      },
-      {
         "@type": "VideoObject",
         name: "Amuse Group — Building Tomorrow's Luxury Today",
         description:
-          "Brand film with voiceover and original cinematic score showcasing Amuse Group's imported exotic marble, CNC Cut-to-Size stone processing, modular wooden doors, bespoke kitchens, wardrobes, engineered flooring, chandeliers, facades, and 8-nation sourcing network.",
+          "Brand film showcasing Amuse Group's imported exotic marble, CNC Cut-to-Size stone processing, modular wooden doors, bespoke kitchens, wardrobes, engineered wooden flooring, architectural signage, strategic sourced products, furnitures, and advertisement services across 8 nations.",
         thumbnailUrl: `${SITE_INFO.url}/images/hero-poster.webp`,
         contentUrl: `${SITE_INFO.url}/video/amuse-intro.mp4`,
-        uploadDate: "2026-12-17T00:00:00+05:30",
-        duration: "PT52S",
+        uploadDate: "2026-12-30T00:00:00+05:30",
+        duration: "PT50S",
         inLanguage: "en-IN",
       },
       {
@@ -227,6 +207,7 @@ export default function RootLayout({
       style={textureVars}
     >
       <head>
+        <meta httpEquiv="X-Content-Type-Options" content="nosniff" />
         <link rel="preload" as="image" href={asset("/images/hero-poster.webp")} type="image/webp" />
         <link rel="preload" as="image" href={asset("/textures/calacatta-gold-bg.webp")} type="image/webp" />
         <StructuredData />

@@ -1,52 +1,89 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  ScanSearch,
+  Check,
+  Rotate3d,
+  Scan,
   Wind,
   Scissors,
   Flame,
   Sparkles,
-  PackageCheck,
+  Box,
   DoorOpen,
   Layers,
   Building2,
-  Check,
-  Rotate3d,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import {
   MARBLE_C2S_STEPS,
   DOOR_SPECS_TABS,
-  FLOORING_TYPES,
   FACADE_TABS,
+  FLOORING_TYPES,
   type DivisionId,
 } from "@/lib/data";
 import { TiltWoodCard } from "@/components/ui/TiltWoodCard";
 import { asset, cn } from "@/lib/utils";
 
-const STEP_ICONS = [ScanSearch, Wind, Scissors, Flame, Sparkles, PackageCheck];
+const STEP_ICONS = [Scan, Wind, Scissors, Flame, Sparkles, Box];
 
 const FLOOR_SWATCHES = [
-  { name: "Grey Oak", color: "#8d8a84", accent: "#6d6a64" },
-  { name: "Rustic Brown", color: "#5e4a3d", accent: "#3f3026" },
-  { name: "Natural Oak", color: "#9c7c57", accent: "#73583a" },
-  { name: "Smoked Walnut", color: "#362216", accent: "#1e120b" },
+  { name: "White Oak", color: "#d5bc96", accent: "#a8895e" },
+  { name: "Natural Oak", color: "#c29965", accent: "#8c6536" },
+  { name: "Rustic Brown", color: "#704a2b", accent: "#422713" },
+  { name: "Grey Oak", color: "#9b9287", accent: "#6d665e" },
+  { name: "Smoked Walnut", color: "#3d2618", accent: "#1e110a" },
 ];
 
 export function CraftEngineeringSection() {
   const [marbleStep, setMarbleStep] = useState(0);
+  const [photoIdx, setPhotoIdx] = useState(0);
   const [pillarTab, setPillarTab] = useState<"doors" | "flooring" | "facades">("doors");
   const [doorSubTab, setDoorSubTab] = useState(DOOR_SPECS_TABS[0].id);
   const [facadeSubTab, setFacadeSubTab] = useState(FACADE_TABS[0].id);
-  const [selectedSwatch, setSelectedSwatch] = useState(FLOOR_SWATCHES[2].name);
+  const [selectedSwatch, setSelectedSwatch] = useState(FLOOR_SWATCHES[0].name);
+
+  const touchStartX = useRef<number | null>(null);
 
   const activeMarble = MARBLE_C2S_STEPS[marbleStep];
+  const stagePhotos = activeMarble.gallery;
+  const activePhoto = stagePhotos[photoIdx] ?? stagePhotos[0];
+
   const activeDoor = DOOR_SPECS_TABS.find((t) => t.id === doorSubTab) ?? DOOR_SPECS_TABS[0];
   const activeFacade = FACADE_TABS.find((t) => t.id === facadeSubTab) ?? FACADE_TABS[0];
 
-  const jumpToTurntable = (id: DivisionId) => {
-    window.dispatchEvent(new CustomEvent("amuse:select-division", { detail: id }));
+  const selectStage = (idx: number) => {
+    setMarbleStep(idx);
+    setPhotoIdx(0);
+  };
+
+  const prevPhoto = () => {
+    setPhotoIdx((i) => (i - 1 + stagePhotos.length) % stagePhotos.length);
+  };
+
+  const nextPhoto = () => {
+    setPhotoIdx((i) => (i + 1) % stagePhotos.length);
+  };
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+    const delta = endX - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(delta) > 40) {
+      if (delta < 0) nextPhoto();
+      else prevPhoto();
+    }
+  };
+
+  const jumpToTurntable = (division: DivisionId) => {
+    window.dispatchEvent(new CustomEvent("amuse:select-division", { detail: division }));
     document.getElementById("collections")?.scrollIntoView({ behavior: "smooth" });
   };
 
@@ -76,7 +113,7 @@ export function CraftEngineeringSection() {
           </div>
         </div>
 
-        {/* 6 Interactive Wooden Veneer Step Tabs */}
+        {/* 6 Interactive Marble & Gold Step Tabs */}
         <div className="mt-7">
           <div
             role="tablist"
@@ -93,7 +130,7 @@ export function CraftEngineeringSection() {
                   role="tab"
                   aria-selected={active}
                   data-active={active ? "true" : "false"}
-                  onClick={() => setMarbleStep(idx)}
+                  onClick={() => selectStage(idx)}
                   className="wood-tab-3d flex flex-col items-start gap-2.5 rounded-xl p-3.5 text-left"
                 >
                   <div className="flex w-full items-center justify-between">
@@ -122,7 +159,7 @@ export function CraftEngineeringSection() {
                     <span
                       className={cn(
                         "mt-0.5 block text-[11px] leading-snug",
-                        active ? "text-[#38240a] font-medium" : "text-[#5d4b31]"
+                        active ? "font-medium text-[#38240a]" : "text-[#5d4b31]"
                       )}
                     >
                       {st.metric}
@@ -133,7 +170,7 @@ export function CraftEngineeringSection() {
             })}
           </div>
 
-          {/* Stage Detail Panel */}
+          {/* Stage Detail Panel + Interactive Swipeable 4-Photo Collage */}
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={activeMarble.step}
@@ -143,7 +180,7 @@ export function CraftEngineeringSection() {
               transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
               className="surface-gallery gallery-card-elevated mt-6 grid gap-7 rounded-2xl p-6 sm:rounded-3xl sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-10"
             >
-              <div className="lg:col-span-7">
+              <div className="lg:col-span-6">
                 <p className="inline-flex items-center gap-2 rounded-full border border-[#7e5b24]/25 bg-[#f7f2e8] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#7e5b24]">
                   Stage {activeMarble.step} of 06 · {activeMarble.metric}
                 </p>
@@ -162,55 +199,114 @@ export function CraftEngineeringSection() {
                   </span>
                   <span>{activeMarble.detail}</span>
                 </div>
-              </div>
 
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-5">
-                <figure className="overflow-hidden rounded-xl border border-[#14100c]/10 bg-[#f5f2ec]">
-                  <div className="aspect-[4/3] w-full overflow-hidden bg-[#ece8e1]">
-                    <img
-                      src={asset(activeMarble.imagePrimary)}
-                      alt={activeMarble.captionPrimary}
-                      width={540}
-                      height={405}
-                      loading="lazy"
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                  <figcaption className="border-t border-[#14100c]/8 px-3 py-2 text-[11px] leading-snug text-[#574f47]">
-                    {activeMarble.captionPrimary}
-                  </figcaption>
-                </figure>
-                <figure className="overflow-hidden rounded-xl border border-[#14100c]/10 bg-[#f5f2ec]">
-                  <div className="aspect-[4/3] w-full overflow-hidden bg-[#ece8e1]">
-                    <img
-                      src={asset(activeMarble.imageSecondary)}
-                      alt={activeMarble.captionSecondary}
-                      width={540}
-                      height={405}
-                      loading="lazy"
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                  <figcaption className="border-t border-[#14100c]/8 px-3 py-2 text-[11px] leading-snug text-[#574f47]">
-                    {activeMarble.captionSecondary}
-                  </figcaption>
-                </figure>
-                <div className="surface-stone flex items-center justify-between rounded-xl border border-[#14100c]/8 px-4 py-2.5 text-xs text-[#574f47] sm:col-span-2">
-                  <span className="font-medium">Stage {activeMarble.step} · {activeMarble.title}</span>
+                {/* Stage progress switcher */}
+                <div className="surface-stone mt-5 flex items-center justify-between rounded-xl border border-[#14100c]/8 px-4 py-2.5 text-xs text-[#574f47]">
+                  <span className="font-medium">
+                    Stage {activeMarble.step} · {activeMarble.title}
+                  </span>
                   <div className="flex items-center gap-1.5">
                     {MARBLE_C2S_STEPS.map((s, i) => (
                       <button
                         key={s.step}
                         type="button"
-                        onClick={() => setMarbleStep(i)}
+                        onClick={() => selectStage(i)}
                         aria-label={`Go to stage ${s.step}: ${s.title}`}
                         className={cn(
                           "h-2 cursor-pointer rounded-full transition-all duration-200",
-                          i === marbleStep ? "w-7 bg-[#2f1d11]" : i < marbleStep ? "w-2.5 bg-[#9e783c]" : "w-2.5 bg-[#d5cec3]"
+                          i === marbleStep
+                            ? "w-7 bg-[#9e6e1a]"
+                            : i < marbleStep
+                              ? "w-2.5 bg-[#d4a644]"
+                              : "w-2.5 bg-[#dcd3c4]"
                         )}
                       />
                     ))}
                   </div>
+                </div>
+              </div>
+
+              {/* Swipeable 4-Photo Collage Gallery */}
+              <div className="lg:col-span-6">
+                <div
+                  className="relative overflow-hidden rounded-2xl border border-[#c59638]/28 bg-[#f5f0e4]"
+                  onTouchStart={handleTouchStart}
+                  onTouchEnd={handleTouchEnd}
+                >
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#ece6da]">
+                    <img
+                      src={asset(activePhoto.src)}
+                      alt={activePhoto.caption}
+                      width={960}
+                      height={600}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-all duration-300"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#14100c]/75 to-transparent"
+                    />
+                    {/* Swipe indicator badge */}
+                    <span className="absolute left-3 top-3 rounded-full border border-white/25 bg-[#14100c]/70 px-3 py-1 text-[11px] font-semibold tabular-nums text-white backdrop-blur-md">
+                      Photo {photoIdx + 1} / {stagePhotos.length} · Swipe or tap
+                    </span>
+
+                    {/* Left / Right swipe controls */}
+                    <div className="absolute left-2.5 top-1/2 -translate-y-1/2">
+                      <button
+                        type="button"
+                        onClick={prevPhoto}
+                        className="wood-btn-primary h-9 w-9 min-h-0 rounded-full p-0"
+                        aria-label={`Previous ${activeMarble.title} photo`}
+                      >
+                        <ChevronLeft size={16} />
+                      </button>
+                    </div>
+                    <div className="absolute right-2.5 top-1/2 -translate-y-1/2">
+                      <button
+                        type="button"
+                        onClick={nextPhoto}
+                        className="wood-btn-primary h-9 w-9 min-h-0 rounded-full p-0"
+                        aria-label={`Next ${activeMarble.title} photo`}
+                      >
+                        <ChevronRight size={16} />
+                      </button>
+                    </div>
+
+                    <p className="absolute inset-x-3 bottom-2.5 text-xs font-medium text-[#fbf8f3] drop-shadow">
+                      {activePhoto.caption}
+                    </p>
+                  </div>
+                </div>
+
+                {/* 4-Photo Clickable Collage Strip */}
+                <div className="mt-3 grid grid-cols-4 gap-2.5">
+                  {stagePhotos.map((ph, idx) => {
+                    const isSel = idx === photoIdx;
+                    return (
+                      <button
+                        key={ph.src}
+                        type="button"
+                        onClick={() => setPhotoIdx(idx)}
+                        aria-label={`View photo ${idx + 1}: ${ph.caption}`}
+                        className={cn(
+                          "group relative overflow-hidden rounded-xl border bg-[#f5f0e4] p-0.5 transition-all",
+                          isSel
+                            ? "border-[#c7912c] ring-2 ring-[#deb253]/55"
+                            : "border-[#14100c]/12 opacity-78 hover:opacity-100"
+                        )}
+                      >
+                        <img
+                          src={asset(ph.src)}
+                          alt={ph.caption}
+                          width={240}
+                          height={180}
+                          loading="lazy"
+                          className="aspect-[4/3] w-full rounded-[9px] object-cover"
+                        />
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             </motion.div>
@@ -224,7 +320,7 @@ export function CraftEngineeringSection() {
           <div className="max-w-2xl">
             <p className="eyebrow-label">Inside the specification</p>
             <h2 className="mt-3 font-display text-[clamp(2rem,3.9vw,3.25rem)] font-medium leading-[1.06] tracking-[-0.02em] text-[#14100c]">
-              Doors, timber flooring &amp; facade systems
+              Doors, wooden flooring &amp; facade systems
             </h2>
           </div>
 
@@ -328,7 +424,7 @@ export function CraftEngineeringSection() {
                       />
                     </TiltWoodCard>
                     <p className="text-xs text-[#645c53] sm:col-span-2">
-                      Authentic fabrication &amp; profile photography from Amuse Group&apos;s modular door millworks.
+                      Authentic fabrication &amp; profile photography from Amuse Group&apos;s modular door millwork plant.
                     </p>
                   </div>
                 </div>
@@ -366,11 +462,11 @@ export function CraftEngineeringSection() {
                   ))}
                 </div>
 
-                {/* Timber Finish Swatch Bar + Jump to 3D Exploded 3-Ply Plank */}
+                {/* Wooden Finish Swatch Bar + Jump to 3D Exploded 3-Ply Plank */}
                 <div className="surface-gallery gallery-card-elevated flex flex-col items-start justify-between gap-5 rounded-2xl p-6 sm:flex-row sm:items-center sm:rounded-3xl">
                   <div>
                     <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7e5b24]">
-                      Architectural timber tones · <span className="text-[#14100c]">{selectedSwatch}</span>
+                      Architectural wooden tones · <span className="text-[#14100c]">{selectedSwatch}</span>
                     </p>
                     <div className="mt-3 flex flex-wrap gap-2.5">
                       {FLOOR_SWATCHES.map((sw) => {
@@ -383,8 +479,8 @@ export function CraftEngineeringSection() {
                             className={cn(
                               "inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-medium transition-all",
                               isSel
-                                ? "border-[#2f1d11] bg-[#2f1d11] text-[#fbf8f3] shadow-sm"
-                                : "border-[#14100c]/14 bg-[#f6f4ef] text-[#261f19] hover:border-[#14100c]/35"
+                                ? "border-[#b88424] bg-[#f4d786] text-[#181004] shadow-sm"
+                                : "border-[#14100c]/14 bg-[#f6f4ef] text-[#261f19] hover:border-[#b88424]/60"
                             )}
                           >
                             <span

@@ -21,7 +21,7 @@ function latLngToVec3(lat: number, lng: number, radius: number): THREE.Vector3 {
 
 // High-detail geographic continent polygons (equirectangular [lng, lat])
 const WORLD_CONTINENTS: [number, number][][] = [
-  // Europe (Iberia, France, Italy boot, Balkans, Greece, Central & Eastern Europe)
+  // Europe
   [
     [-9.2, 37.0], [-9.4, 41.9], [-8.8, 43.4], [-1.8, 43.4], [-1.3, 45.8], [-4.8, 48.4],
     [1.6, 51.0], [5.2, 53.3], [8.5, 54.0], [8.4, 57.1], [10.6, 57.7], [11.9, 55.2],
@@ -33,19 +33,16 @@ const WORLD_CONTINENTS: [number, number][][] = [
     [15.6, 38.2], [14.2, 40.8], [11.5, 42.6], [8.9, 44.4], [5.4, 43.3], [3.2, 42.4],
     [0.1, 39.0], [-2.1, 36.7], [-5.5, 36.0], [-7.5, 37.1],
   ],
-  // Scandinavia (Norway & Sweden)
+  // Scandinavia
   [
     [5.2, 59.0], [5.0, 62.0], [9.5, 64.0], [14.5, 67.5], [20.0, 69.8], [28.5, 70.9],
     [29.5, 66.0], [24.5, 65.5], [21.2, 63.6], [17.8, 60.5], [18.5, 59.2], [16.0, 56.2],
     [12.9, 55.4], [11.2, 58.6], [10.6, 59.9], [7.8, 58.0],
   ],
-  // Great Britain
+  // Great Britain & Ireland & Iceland
   [[-5.6, 50.1], [-4.8, 51.6], [-3.2, 53.4], [-4.9, 55.0], [-5.8, 57.6], [-3.1, 58.6], [-1.8, 57.6], [-2.0, 55.8], [0.1, 53.5], [1.7, 52.6], [1.3, 51.1], [-2.0, 50.6]],
-  // Ireland
   [[-10.2, 51.8], [-9.9, 53.5], [-8.0, 55.2], [-6.0, 55.1], [-6.1, 52.3], [-8.4, 51.6]],
-  // Iceland
   [[-24.2, 64.0], [-22.8, 66.2], [-15.2, 66.4], [-13.6, 65.0], [-18.5, 63.5]],
-  // Sicily & Sardinia
   [[12.5, 37.9], [15.6, 38.2], [15.1, 36.7], [12.8, 37.4]],
   [[8.2, 41.1], [9.7, 41.2], [9.5, 39.0], [8.3, 39.1]],
   // Africa
@@ -58,16 +55,15 @@ const WORLD_CONTINENTS: [number, number][][] = [
     [12.0, -5.0], [9.2, 0.5], [9.6, 4.0], [5.0, 4.4], [1.2, 6.1], [-3.8, 5.2], [-7.8, 4.4],
     [-13.3, 8.5], [-16.5, 12.3],
   ],
-  // Madagascar
   [[49.3, -12.0], [50.4, -15.3], [47.2, -25.1], [44.2, -25.1], [43.4, -20.5], [46.5, -15.5]],
-  // Arabian Peninsula & Levant & Turkey
+  // Arabian Peninsula, Levant & Turkey
   [
     [26.2, 39.9], [29.0, 41.3], [36.0, 42.0], [41.5, 41.5], [44.5, 40.0], [48.5, 38.5],
     [49.5, 30.0], [51.2, 26.2], [56.3, 26.1], [59.8, 22.5], [58.0, 20.0], [53.2, 16.6],
     [45.0, 12.8], [43.3, 12.6], [41.5, 17.5], [39.0, 21.5], [35.0, 29.5], [34.5, 31.6],
     [35.9, 35.8], [35.5, 36.8], [32.0, 36.2], [27.3, 36.8],
   ],
-  // Asia, India, China & Mainland Southeast Asia
+  // Asia, India, China & SE Asia
   [
     [44.5, 40.0], [49.0, 47.0], [60.0, 54.0], [58.0, 68.5], [72.0, 72.5], [95.0, 74.0],
     [118.0, 73.5], [142.0, 71.5], [170.0, 68.0], [174.0, 63.0], [162.0, 58.0], [156.0, 51.5],
@@ -80,22 +76,16 @@ const WORLD_CONTINENTS: [number, number][][] = [
     [77.5, 8.1], [75.0, 12.8], [72.8, 19.0], [72.1, 21.6], [69.0, 22.4], [67.0, 24.9],
     [61.5, 25.2], [56.5, 27.1], [51.0, 29.0], [49.5, 30.0], [48.5, 38.5],
   ],
-  // Sri Lanka
   [[80.0, 9.7], [81.8, 7.6], [80.6, 6.0], [79.8, 7.2]],
-  // Japan
   [[130.3, 31.2], [131.5, 33.4], [135.5, 34.2], [139.8, 35.4], [141.5, 39.8], [145.5, 43.8], [141.8, 45.3], [140.0, 41.2], [137.0, 37.2], [131.0, 34.1]],
-  // Taiwan
   [[120.2, 22.1], [121.6, 25.2], [121.9, 24.5], [120.9, 22.0]],
-  // Philippines
   [[120.2, 18.4], [122.4, 18.2], [124.2, 13.0], [126.3, 7.2], [122.2, 6.9], [120.0, 14.2]],
-  // Sumatra, Java, Borneo, Sulawesi
   [[95.3, 5.5], [98.5, 3.6], [105.8, -5.8], [104.2, -5.9], [97.4, 1.8]],
   [[105.5, -6.1], [114.4, -7.8], [114.2, -8.7], [106.4, -7.4]],
   [[109.0, 1.5], [117.6, 6.9], [119.0, 4.8], [116.2, -3.9], [111.5, -3.3]],
   [[119.0, 0.8], [125.0, 1.5], [122.6, -4.8], [119.4, -5.4]],
-  // New Guinea
   [[131.0, -1.3], [141.0, -2.6], [150.5, -10.2], [147.2, -9.5], [138.0, -8.0], [132.5, -3.5]],
-  // Australia & Tasmania
+  // Australia & NZ
   [
     [114.2, -21.8], [122.2, -17.9], [130.8, -12.4], [136.8, -12.3], [136.0, -15.5],
     [141.5, -16.5], [142.5, -10.8], [145.6, -15.8], [150.5, -22.5], [153.6, -28.2],
@@ -103,12 +93,10 @@ const WORLD_CONTINENTS: [number, number][][] = [
     [131.0, -31.8], [122.0, -34.0], [115.1, -34.3], [113.5, -26.2],
   ],
   [[144.8, -40.7], [148.3, -40.9], [147.0, -43.5], [145.3, -42.5]],
-  // New Zealand
   [[172.8, -34.5], [178.4, -37.7], [175.4, -41.4], [173.8, -39.2]],
   [[170.5, -41.0], [174.1, -41.5], [169.0, -46.5], [166.5, -45.8]],
-  // Greenland
+  // Greenland & Americas
   [[-52.0, 60.0], [-42.5, 60.2], [-34.0, 68.0], [-20.0, 74.5], [-18.0, 81.5], [-36.0, 83.2], [-56.0, 81.5], [-70.0, 77.0], [-56.0, 72.5], [-53.0, 66.5]],
-  // North & Central America
   [
     [-166.0, 60.0], [-164.0, 66.0], [-156.5, 71.3], [-136.0, 69.2], [-115.0, 68.8],
     [-94.0, 68.5], [-81.0, 64.0], [-78.5, 58.0], [-65.0, 60.2], [-55.5, 52.0],
@@ -120,9 +108,7 @@ const WORLD_CONTINENTS: [number, number][][] = [
     [-117.2, 32.6], [-122.5, 37.8], [-124.5, 42.8], [-124.5, 48.4], [-130.5, 54.4],
     [-139.0, 59.5], [-151.0, 60.0], [-161.0, 56.0],
   ],
-  // Cuba & Hispaniola
   [[-84.9, 21.9], [-79.5, 23.0], [-74.2, 20.2], [-77.5, 19.9], [-83.0, 22.0]],
-  // South America
   [
     [-78.0, 8.6], [-75.5, 10.8], [-71.5, 12.1], [-62.0, 10.6], [-52.0, 4.5],
     [-49.5, 0.2], [-41.0, -2.8], [-35.0, -6.0], [-34.9, -8.5], [-38.8, -13.5],
@@ -134,15 +120,17 @@ const WORLD_CONTINENTS: [number, number][][] = [
 ];
 
 /**
- * Generates paired high-resolution (2048x1024) realistic Earth textures:
- * - Rich glossy azure/cobalt ocean + vibrant sunlit emerald-green continents (matching reference)
- * - Embossed coastline bump map so continents pop cleanly in 3D relief above the ocean
- * - Roughness map (glossy water vs matte-satin landmasses)
+ * Generates paired 2048x1024 textures matching the exact Amuse Group emblem globe:
+ * - Deep glossy midnight royal-navy oceans (#080c36 -> #16215c -> #040724)
+ * - Signature Amuse-gold latitude & longitude graticule lines (#d8a446)
+ * - Radiant metallic brushed-gold continents (#fde08d -> #d99f3c -> #ad721a)
+ * - Embossed coastline bump map + selective metalness/roughness contrast
  */
-function createRealisticEarthTextures(): {
+function createAmuseLogoGlobeTextures(): {
   colorTex: THREE.CanvasTexture;
   bumpTex: THREE.CanvasTexture;
   roughTex: THREE.CanvasTexture;
+  metalTex: THREE.CanvasTexture;
 } {
   const w = 2048;
   const h = 1024;
@@ -152,41 +140,67 @@ function createRealisticEarthTextures(): {
   colCanvas.height = h;
   const ctx = colCanvas.getContext("2d")!;
 
-  // Rich luminous ocean-blue gradient (matches reference blue sphere)
+  // Deep midnight royal-navy ocean gradient extracted directly from Amuse Group emblem
   const oceanGrad = ctx.createLinearGradient(0, 0, 0, h);
-  oceanGrad.addColorStop(0.0, "#0b7ae8");
-  oceanGrad.addColorStop(0.28, "#086bd8");
-  oceanGrad.addColorStop(0.55, "#0659c2");
-  oceanGrad.addColorStop(0.82, "#0442a0");
-  oceanGrad.addColorStop(1.0, "#033380");
+  oceanGrad.addColorStop(0.0, "#10184a");
+  oceanGrad.addColorStop(0.28, "#182361");
+  oceanGrad.addColorStop(0.56, "#0c1242");
+  oceanGrad.addColorStop(0.84, "#070b2e");
+  oceanGrad.addColorStop(1.0, "#04061e");
   ctx.fillStyle = oceanGrad;
   ctx.fillRect(0, 0, w, h);
 
-  // Subtle translucent marine bathymetry bands & delicate latitude lines
-  ctx.strokeStyle = "rgba(180, 224, 255, 0.08)";
-  ctx.lineWidth = 1;
-  for (let lat = -60; lat <= 60; lat += 30) {
-    const y = ((90 - lat) / 180) * h;
-    ctx.beginPath();
-    ctx.moveTo(0, y);
-    ctx.lineTo(w, y);
-    ctx.stroke();
-  }
-
-  // Paired bump & roughness canvases
+  // Paired bump, roughness, and metalness canvases
   const bumpCanvas = document.createElement("canvas");
   bumpCanvas.width = w;
   bumpCanvas.height = h;
   const bCtx = bumpCanvas.getContext("2d")!;
-  bCtx.fillStyle = "#181818";
+  bCtx.fillStyle = "#141414";
   bCtx.fillRect(0, 0, w, h);
 
   const roughCanvas = document.createElement("canvas");
   roughCanvas.width = w;
   roughCanvas.height = h;
   const rCtx = roughCanvas.getContext("2d")!;
-  rCtx.fillStyle = "#3a3a3a"; // Glossy reflective ocean
+  rCtx.fillStyle = "#343434"; // Glossy lacquered royal-navy ocean
   rCtx.fillRect(0, 0, w, h);
+
+  const metalCanvas = document.createElement("canvas");
+  metalCanvas.width = w;
+  metalCanvas.height = h;
+  const mCtx = metalCanvas.getContext("2d")!;
+  mCtx.fillStyle = "#1c1c1c"; // Non-metallic lacquered ocean
+  mCtx.fillRect(0, 0, w, h);
+
+  // Signature Amuse logo champagne-gold latitude & longitude graticule lines over ocean
+  ctx.strokeStyle = "rgba(218, 166, 70, 0.72)";
+  ctx.lineWidth = 2.6;
+  for (let lat = -75; lat <= 75; lat += 15) {
+    const y = ((90 - lat) / 180) * h;
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(w, y);
+    ctx.stroke();
+
+    mCtx.strokeStyle = "#b8b8b8";
+    mCtx.lineWidth = 2.6;
+    mCtx.beginPath();
+    mCtx.moveTo(0, y);
+    mCtx.lineTo(w, y);
+    mCtx.stroke();
+  }
+  for (let lng = -180; lng <= 180; lng += 20) {
+    const x = ((lng + 180) / 360) * w;
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, h);
+    ctx.stroke();
+
+    mCtx.beginPath();
+    mCtx.moveTo(x, 0);
+    mCtx.lineTo(x, h);
+    mCtx.stroke();
+  }
 
   const tracePoly = (target: CanvasRenderingContext2D, poly: [number, number][]) => {
     target.beginPath();
@@ -199,44 +213,50 @@ function createRealisticEarthTextures(): {
     target.closePath();
   };
 
-  // Vibrant natural green gradient for continents (sunlit bright green -> rich emerald)
-  const landGrad = ctx.createLinearGradient(0, 0, 0, h);
-  landGrad.addColorStop(0.0, "#74eb6e");
-  landGrad.addColorStop(0.35, "#5ce05c");
-  landGrad.addColorStop(0.65, "#46c84f");
-  landGrad.addColorStop(1.0, "#34aa44");
+  // Radiant Amuse emblem metallic gold continent gradient (sunlit champagne gold -> burnished bronze)
+  const goldGrad = ctx.createLinearGradient(0, 0, 0, h);
+  goldGrad.addColorStop(0.0, "#f5cc72");
+  goldGrad.addColorStop(0.28, "#f9d884");
+  goldGrad.addColorStop(0.54, "#dfa542");
+  goldGrad.addColorStop(0.78, "#c28426");
+  goldGrad.addColorStop(1.0, "#9d6616");
 
   for (const poly of WORLD_CONTINENTS) {
-    // Soft coastal drop shadow on ocean just south-east of each landmass (gives crisp embossed look!)
+    // Crisp dark navy coastal drop shadow so golden continents pop in embossed relief
     ctx.save();
     ctx.translate(3, 3);
     tracePoly(ctx, poly);
-    ctx.fillStyle = "rgba(2, 34, 92, 0.42)";
+    ctx.fillStyle = "rgba(3, 5, 22, 0.65)";
     ctx.fill();
     ctx.restore();
 
-    // Main vibrant emerald-green continent fill
+    // Main radiant 24K Amuse gold landmass fill
     tracePoly(ctx, poly);
-    ctx.fillStyle = landGrad;
+    ctx.fillStyle = goldGrad;
     ctx.fill();
 
-    // Crisp darker-emerald coastline rim
-    ctx.strokeStyle = "rgba(26, 118, 48, 0.55)";
-    ctx.lineWidth = 1.6;
+    // Crisp gilded coastline highlight rim
+    ctx.strokeStyle = "rgba(255, 232, 166, 0.72)";
+    ctx.lineWidth = 1.8;
     ctx.stroke();
 
     // Raised elevation on bump map
     tracePoly(bCtx, poly);
-    bCtx.fillStyle = "#e6e6e6";
+    bCtx.fillStyle = "#ececec";
     bCtx.fill();
     bCtx.strokeStyle = "#ffffff";
-    bCtx.lineWidth = 2.5;
+    bCtx.lineWidth = 2.6;
     bCtx.stroke();
 
-    // Matte-satin land roughness
+    // Brushed satin-gold roughness
     tracePoly(rCtx, poly);
-    rCtx.fillStyle = "#969696";
+    rCtx.fillStyle = "#525252";
     rCtx.fill();
+
+    // High metallic sheen on continents matching logo gold foil
+    tracePoly(mCtx, poly);
+    mCtx.fillStyle = "#d8d8d8";
+    mCtx.fill();
   }
 
   const colorTex = new THREE.CanvasTexture(colCanvas);
@@ -249,7 +269,10 @@ function createRealisticEarthTextures(): {
   const roughTex = new THREE.CanvasTexture(roughCanvas);
   roughTex.anisotropy = 4;
 
-  return { colorTex, bumpTex, roughTex };
+  const metalTex = new THREE.CanvasTexture(metalCanvas);
+  metalTex.anisotropy = 4;
+
+  return { colorTex, bumpTex, roughTex, metalTex };
 }
 
 export function GlobalSourcingGlobe3D({ activeHub }: GlobalSourcingGlobe3DProps) {
@@ -285,7 +308,7 @@ export function GlobalSourcingGlobe3D({ activeHub }: GlobalSourcingGlobe3DProps)
     renderer.domElement.style.width = "100%";
     renderer.domElement.style.height = "100%";
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
+    renderer.toneMappingExposure = 1.15;
     container.innerHTML = "";
     container.appendChild(renderer.domElement);
 
@@ -303,16 +326,16 @@ export function GlobalSourcingGlobe3D({ activeHub }: GlobalSourcingGlobe3DProps)
     let curDist = DEFAULT_DIST;
     camera.position.set(0, 0.08, DEFAULT_DIST);
 
-    // Bright daylight studio illumination matching the sunlit realistic Earth reference
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x164a9a, 0.95));
-    const key = new THREE.DirectionalLight(0xffffff, 1.85);
-    key.position.set(4.5, 5.5, 6.2);
+    // Warm golden luxury studio lighting reflecting off metallic gold continents & royal-navy lacquer
+    scene.add(new THREE.HemisphereLight(0xfff6dd, 0x0b1038, 1.15));
+    const key = new THREE.DirectionalLight(0xfff2cc, 2.35);
+    key.position.set(4.0, 5.8, 6.2);
     scene.add(key);
-    const fill = new THREE.DirectionalLight(0x88ccff, 0.65);
-    fill.position.set(-5.0, 2.0, 3.0);
+    const fill = new THREE.DirectionalLight(0xf6cf78, 1.1);
+    fill.position.set(-4.8, 2.4, 3.8);
     scene.add(fill);
-    const rim = new THREE.DirectionalLight(0x52b6ff, 0.9);
-    rim.position.set(-4.0, -2.5, -5.0);
+    const rim = new THREE.DirectionalLight(0xffd269, 1.35);
+    rim.position.set(-3.5, -2.5, -5.0);
     scene.add(rim);
 
     const globeGroup = new THREE.Group();
@@ -320,23 +343,24 @@ export function GlobalSourcingGlobe3D({ activeHub }: GlobalSourcingGlobe3DProps)
     scene.add(globeGroup);
 
     const R = 1.62;
-    const { colorTex, bumpTex, roughTex } = createRealisticEarthTextures();
+    const { colorTex, bumpTex, roughTex, metalTex } = createAmuseLogoGlobeTextures();
 
     const sphereGeo = new THREE.SphereGeometry(R, 72, 56);
     const sphereMat = new THREE.MeshPhysicalMaterial({
       map: colorTex,
       bumpMap: bumpTex,
-      bumpScale: 0.032,
+      bumpScale: 0.036,
       roughnessMap: roughTex,
-      roughness: 0.72,
-      metalness: 0.04,
-      clearcoat: 0.35,
-      clearcoatRoughness: 0.28,
+      roughness: 0.48,
+      metalnessMap: metalTex,
+      metalness: 0.72,
+      clearcoat: 0.9,
+      clearcoatRoughness: 0.16,
     });
     globeGroup.add(new THREE.Mesh(sphereGeo, sphereMat));
 
-    // Soft sky-blue atmospheric Fresnel rim glow around the Earth
-    const atmoGeo = new THREE.SphereGeometry(R * 1.032, 48, 36);
+    // Signature glossy specular studio rim & warm 24K gold outer halo matching Amuse Group logo
+    const atmoGeo = new THREE.SphereGeometry(R * 1.036, 48, 36);
     const atmoMat = new THREE.ShaderMaterial({
       transparent: true,
       depthWrite: false,
@@ -352,8 +376,8 @@ export function GlobalSourcingGlobe3D({ activeHub }: GlobalSourcingGlobe3DProps)
       fragmentShader: `
         varying vec3 vNormal;
         void main() {
-          float rim = pow(clamp(0.68 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 0.0, 1.0), 2.4);
-          gl_FragColor = vec4(0.18, 0.62, 1.0, rim * 0.55);
+          float rim = pow(clamp(0.72 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 0.0, 1.0), 2.3);
+          gl_FragColor = vec4(0.92, 0.71, 0.27, rim * 0.62);
         }
       `,
     });
@@ -361,27 +385,43 @@ export function GlobalSourcingGlobe3D({ activeHub }: GlobalSourcingGlobe3DProps)
     atmoMesh.position.y = 0.16;
     scene.add(atmoMesh);
 
-    // Pins & glowing trade arcs from India HQ to every global sourcing hub
+    // Subtle gleaming golden orbital ring accentuating the brand emblem's luxury stature
+    const ringTrackGeo = new THREE.TorusGeometry(R * 1.08, 0.012, 14, 96);
+    const ringTrackMat = new THREE.MeshStandardMaterial({
+      color: 0xe6b852,
+      metalness: 0.95,
+      roughness: 0.18,
+      transparent: true,
+      opacity: 0.55,
+    });
+    const ringTrack = new THREE.Mesh(ringTrackGeo, ringTrackMat);
+    ringTrack.rotation.x = Math.PI * 0.56;
+    ringTrack.rotation.y = -0.22;
+    ringTrack.position.y = 0.16;
+    scene.add(ringTrack);
+
+    // Pins & glowing 24K golden trade arcs from India HQ to every global sourcing hub
     const india = GLOBAL_HUBS[0];
-    const indiaVec = latLngToVec3(india.lat, india.lng, R + 0.024);
+    const indiaVec = latLngToVec3(india.lat, india.lng, R + 0.026);
 
     const pinMeshes = new Map<string, THREE.Mesh>();
     const pulseRings = new Map<string, THREE.Mesh>();
     const travelers: { mesh: THREE.Mesh; curve: THREE.QuadraticBezierCurve3; speed: number; offset: number }[] = [];
 
     const pinGeo = new THREE.SphereGeometry(0.056, 16, 16);
-    const ringGeo = new THREE.RingGeometry(0.072, 0.105, 28);
-    const travGeo = new THREE.SphereGeometry(0.034, 12, 12);
-    const travMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    const ringGeo = new THREE.RingGeometry(0.072, 0.108, 28);
+    const travGeo = new THREE.SphereGeometry(0.036, 12, 12);
+    const travMat = new THREE.MeshBasicMaterial({ color: 0xfff6d6 });
 
     GLOBAL_HUBS.forEach((hub, idx) => {
-      const pos = latLngToVec3(hub.lat, hub.lng, R + 0.024);
+      const pos = latLngToVec3(hub.lat, hub.lng, R + 0.026);
       const isIndia = hub.id === "india";
       const pMat = new THREE.MeshStandardMaterial({
-        color: isIndia ? 0xffd166 : 0xfff3cf,
-        emissive: isIndia ? 0xf59e0b : 0xfbbf24,
-        emissiveIntensity: isIndia ? 1.5 : 0.85,
-        roughness: 0.2,
+        color: isIndia ? 0xffe49a : 0xfff6dd,
+        emissive: isIndia ? 0xf5b82e : 0xe8a830,
+        emissiveIntensity: isIndia ? 1.8 : 1.0,
+        roughness: 0.16,
+        metalness: 0.3,
       });
       const pin = new THREE.Mesh(pinGeo, pMat);
       pin.position.copy(pos);
@@ -390,10 +430,10 @@ export function GlobalSourcingGlobe3D({ activeHub }: GlobalSourcingGlobe3DProps)
       pinMeshes.set(hub.id, pin);
 
       const haloMat = new THREE.MeshBasicMaterial({
-        color: 0xffd166,
+        color: 0xffd778,
         side: THREE.DoubleSide,
         transparent: true,
-        opacity: isIndia ? 0.9 : 0.5,
+        opacity: isIndia ? 0.92 : 0.58,
       });
       const halo = new THREE.Mesh(ringGeo, haloMat);
       halo.position.copy(pos.clone().multiplyScalar(1.016));
@@ -409,9 +449,9 @@ export function GlobalSourcingGlobe3D({ activeHub }: GlobalSourcingGlobe3DProps)
         const pts = curve.getPoints(48);
         const lineGeo = new THREE.BufferGeometry().setFromPoints(pts);
         const lineMat = new THREE.LineBasicMaterial({
-          color: 0xffe082,
+          color: 0xffe396,
           transparent: true,
-          opacity: 0.85,
+          opacity: 0.88,
         });
         globeGroup.add(new THREE.Line(lineGeo, lineMat));
 
@@ -470,6 +510,13 @@ export function GlobalSourcingGlobe3D({ activeHub }: GlobalSourcingGlobe3DProps)
       const diff = Math.atan2(Math.sin(rotY - curY), Math.cos(rotY - curY));
       targetY = curY + diff;
       targetX = rotX;
+
+      pinMeshes.forEach((mesh, id) => {
+        const isTarget = id === hub.id;
+        mesh.scale.setScalar(isTarget ? 1.55 : id === "india" ? 1.32 : 1.0);
+        const mat = mesh.material as THREE.MeshStandardMaterial;
+        mat.emissiveIntensity = isTarget ? 2.4 : id === "india" ? 1.45 : 0.85;
+      });
     };
 
     const dom = renderer.domElement;
@@ -497,14 +544,14 @@ export function GlobalSourcingGlobe3D({ activeHub }: GlobalSourcingGlobe3DProps)
       }
       if (pointers.size === 2 && pinchStartDist > 10) {
         const pts = Array.from(pointers.values());
-        const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-        targetDist = clampDist(pinchStartCam * (pinchStartDist / Math.max(10, d)));
+        const distNow = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        targetDist = clampDist(pinchStartCam * (pinchStartDist / Math.max(10, distNow)));
         updateZoomReadout(targetDist);
         return;
       }
       if (!isDragging) return;
-      targetY += (e.clientX - lastX) * 0.008;
-      targetX = Math.max(-0.9, Math.min(0.9, targetX + (e.clientY - lastY) * 0.006));
+      targetY += (e.clientX - lastX) * 0.0085;
+      targetX = Math.max(-0.9, Math.min(0.95, targetX + (e.clientY - lastY) * 0.0065));
       lastX = e.clientX;
       lastY = e.clientY;
     };
@@ -518,7 +565,7 @@ export function GlobalSourcingGlobe3D({ activeHub }: GlobalSourcingGlobe3DProps)
     };
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
-      targetDist = clampDist(targetDist + e.deltaY * 0.0032);
+      targetDist = clampDist(targetDist + e.deltaY * 0.0036);
       updateZoomReadout(targetDist);
     };
 
@@ -539,9 +586,12 @@ export function GlobalSourcingGlobe3D({ activeHub }: GlobalSourcingGlobe3DProps)
     ro.observe(container);
 
     let inView = true;
-    const io = new IntersectionObserver((entries) => {
-      inView = entries[0]?.isIntersecting ?? true;
-    });
+    const io = new IntersectionObserver(
+      (entries) => {
+        inView = entries[0]?.isIntersecting ?? true;
+      },
+      { threshold: 0.05 }
+    );
     io.observe(container);
 
     let raf = 0;
@@ -553,27 +603,30 @@ export function GlobalSourcingGlobe3D({ activeHub }: GlobalSourcingGlobe3DProps)
       const dt = Math.min(clock.getDelta(), 0.05);
       const t = clock.elapsedTime;
 
+      if (!isDragging && !prefersReduced) {
+        targetY += dt * 0.085;
+      }
+
       curY += (targetY - curY) * Math.min(1, dt * 4.5);
       curX += (targetX - curX) * Math.min(1, dt * 4.5);
-      curDist += (targetDist - curDist) * Math.min(1, dt * 7.0);
+      curDist += (targetDist - curDist) * Math.min(1, dt * 6.5);
+
+      camera.position.z = curDist;
+      camera.lookAt(0, 0.14, 0);
+
       globeGroup.rotation.y = curY;
       globeGroup.rotation.x = curX;
-      camera.position.z = curDist;
+      ringTrack.rotation.z = t * 0.12;
 
       if (!prefersReduced) {
         travelers.forEach((tr) => {
           const u = (t * tr.speed + tr.offset) % 1;
           tr.mesh.position.copy(tr.curve.getPoint(u));
         });
-        pulseRings.forEach((halo, id) => {
-          const isSel = id === activeId;
-          const pulse = isSel ? 1.2 + Math.sin(t * 3.4) * 0.42 : 1.0 + Math.sin(t * 1.8) * 0.14;
-          halo.scale.setScalar(pulse);
-          (halo.material as THREE.MeshBasicMaterial).opacity = isSel ? 0.95 : 0.42;
-        });
-        pinMeshes.forEach((pin, id) => {
-          const isSel = id === activeId;
-          (pin.material as THREE.MeshStandardMaterial).emissiveIntensity = isSel ? 2.2 : id === "india" ? 1.5 : 0.75;
+        pulseRings.forEach((ring, id) => {
+          const isAct = id === activeId || id === "india";
+          const s = isAct ? 1 + Math.sin(t * 3.2) * 0.36 : 1;
+          ring.scale.setScalar(s);
         });
       }
 
@@ -595,10 +648,13 @@ export function GlobalSourcingGlobe3D({ activeHub }: GlobalSourcingGlobe3DProps)
       colorTex.dispose();
       bumpTex.dispose();
       roughTex.dispose();
+      metalTex.dispose();
       sphereGeo.dispose();
       sphereMat.dispose();
       atmoGeo.dispose();
       atmoMat.dispose();
+      ringTrackGeo.dispose();
+      ringTrackMat.dispose();
       pinGeo.dispose();
       ringGeo.dispose();
       travGeo.dispose();
@@ -608,21 +664,29 @@ export function GlobalSourcingGlobe3D({ activeHub }: GlobalSourcingGlobe3DProps)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  if (webglFailed) {
+    return (
+      <div className="flex h-[320px] items-center justify-center rounded-2xl border border-[#14100c]/10 bg-[#faf9f6] p-6 text-center text-sm text-[#4a433c]">
+        Interactive 3D Global Sourcing Globe — Active hubs across India, China, Italy, Greece, Turkey, Oman, Malaysia, and Spain.
+      </div>
+    );
+  }
+
   return (
     <div className="relative h-[330px] w-full min-w-0 overflow-hidden sm:h-[400px] lg:h-[450px]">
-      {/* Subtle grounded shadow ellipse beneath the Earth matching the reference */}
+      {/* Subtle grounded shadow oval beneath the Amuse golden-navy globe */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-5 mx-auto h-7 w-[58%] rounded-full"
+        className="pointer-events-none absolute inset-x-0 bottom-5 mx-auto h-7 w-56 rounded-full opacity-55 blur-md sm:w-64"
         style={{
           background:
-            "radial-gradient(ellipse at center, rgba(12, 30, 62, 0.22) 0%, rgba(12, 30, 62, 0.08) 48%, transparent 74%)",
+            "radial-gradient(ellipse at center, rgba(14, 18, 56, 0.34) 0%, rgba(164, 118, 28, 0.14) 52%, transparent 74%)",
         }}
       />
 
-      {/* Crisp Zoom Controls */}
+      {/* Compact zoom controls */}
       <div className="absolute right-2.5 top-2.5 z-20 flex items-center gap-1.5">
-        <span className="rounded-full border border-[#14100c]/10 bg-white/90 px-2.5 py-1 text-[11px] font-semibold tabular-nums text-[#3f3933] shadow-xs">
+        <span className="rounded-full border border-[#c59638]/28 bg-white/94 px-2.5 py-1 text-[11px] font-semibold tabular-nums text-[#14100c] shadow-sm">
           {zoomFactor.toFixed(1)}×
         </span>
         <button
@@ -656,15 +720,9 @@ export function GlobalSourcingGlobe3D({ activeHub }: GlobalSourcingGlobe3DProps)
 
       <div
         ref={mountRef}
-        className="relative z-10 h-full w-full"
-        aria-label={`Interactive 3D Earth sourcing globe focused on ${activeHub.country}`}
-      >
-        {webglFailed && (
-          <div className="flex h-full items-center justify-center p-6 text-center text-sm text-[#4a433c]">
-            Global sourcing network spanning India, China, Italy, Spain, Greece, Turkey, Oman, and Malaysia.
-          </div>
-        )}
-      </div>
+        className="relative h-full w-full min-w-0"
+        aria-label="Interactive 3D Amuse Group golden-and-navy global sourcing globe"
+      />
     </div>
   );
 }

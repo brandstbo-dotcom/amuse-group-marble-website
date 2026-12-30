@@ -5,8 +5,8 @@ import { Play, Volume2, VolumeX, Pause, X } from "lucide-react";
 import { HERO_METRICS } from "@/lib/data";
 import { asset } from "@/lib/utils";
 
-const VIDEO_SRC = "/video/amuse-intro.mp4?v=3";
-const VTT_SRC = "/video/amuse-intro.vtt?v=3";
+const VIDEO_SRC = "/video/amuse-intro.mp4?v=4";
+const VTT_SRC = "/video/amuse-intro.vtt?v=4";
 const POSTER_SRC = "/images/hero-poster.webp";
 
 export function HeroSection() {
@@ -212,7 +212,7 @@ export function HeroSection() {
               <span className="italic font-normal">Luxury</span> Today
             </h1>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#ece5da] sm:mt-5 sm:text-base lg:text-[17px]">
-              Rare imported marble, pre-assembled modular wooden doors, bespoke European kitchens, wardrobes, engineered flooring, architectural signage, lighting, and facades for India&apos;s landmark developments.
+              Rare imported marble, pre-assembled modular wooden doors, bespoke European kitchens, wardrobes, engineered wooden flooring, architectural signage, strategic sourced products, furnitures, and 360° advertising solutions.
             </p>
 
             <div className="mt-6 sm:mt-8">

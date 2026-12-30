@@ -393,10 +393,9 @@ function buildSculpture(id: DivisionId, m: MaterialBank): { group: THREE.Group; 
       const mat = halo.material as THREE.MeshStandardMaterial;
       mat.emissiveIntensity = 1.35 + Math.sin(t * 2.0) * 0.28;
     };
-  } else if (id === "hardware-lighting") {
-    // Cascading custom brass-and-crystal chandelier above a machined solid-brass lever plinth
-    // Top ceiling canopy disc
-    const canopy = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.72, 0.08, 36), m.walnutDark);
+  } else if (id === "strategic-sourced") {
+    // Strategic Sourced Products: Cascading chandelier, 24K geometric sculpture, brass lever & botanical planter
+    const canopy = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.72, 0.08, 36), m.bronzeDark);
     canopy.position.set(0, 2.38, 0);
     g.add(canopy);
     const canopyRim = new THREE.Mesh(new THREE.TorusGeometry(0.7, 0.022, 12, 48), m.brass);
@@ -409,9 +408,9 @@ function buildSculpture(id: DivisionId, m: MaterialBank): { group: THREE.Group; 
     g.add(chandelier);
 
     const tiers = [
-      { r: 0.56, count: 16, len: 0.52, drop: 0.38 },
-      { r: 0.38, count: 12, len: 0.62, drop: 0.68 },
-      { r: 0.2, count: 8, len: 0.58, drop: 0.96 },
+      { r: 0.56, count: 16, len: 0.5, drop: 0.36 },
+      { r: 0.38, count: 12, len: 0.58, drop: 0.64 },
+      { r: 0.2, count: 8, len: 0.52, drop: 0.9 },
     ];
     for (const tier of tiers) {
       for (let i = 0; i < tier.count; i++) {
@@ -431,65 +430,225 @@ function buildSculpture(id: DivisionId, m: MaterialBank): { group: THREE.Group; 
       }
     }
 
-    // Lower solid-walnut & brass architectural lever display block
-    addBox(1.18, 0.42, 0.62, m.walnutDark, 0, 0.21, 0);
-    addBox(1.22, 0.03, 0.66, m.brass, 0, 0.43, 0);
-    // Machined rosette + sculptural lever
-    const rosette = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.06, 28), m.brass);
+    // Stepped Calacatta Gold gallery base with 24K trim
+    addBox(1.88, 0.16, 0.98, m.calacatta, 0, 0.08, 0);
+    addBox(1.92, 0.028, 1.02, m.brass, 0, 0.17, 0);
+
+    // Left: Faceted 24K golden geometric sculpture (Amuse Sculptures collection)
+    addBox(0.52, 0.26, 0.52, m.nero, -0.56, 0.3, 0);
+    const sculpture = new THREE.Mesh(new THREE.OctahedronGeometry(0.26, 0), m.brass);
+    sculpture.position.set(-0.56, 0.72, 0);
+    sculpture.castShadow = true;
+    g.add(sculpture);
+    const scRing = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.018, 12, 36), m.brassMatte);
+    scRing.position.set(-0.56, 0.72, 0);
+    g.add(scRing);
+
+    // Center: Precision machined smart architectural door lever plinth
+    addBox(0.68, 0.36, 0.42, m.walnutDark, 0.1, 0.35, 0.06);
+    const rosette = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.045, 24), m.brass);
     rosette.rotation.x = Math.PI / 2;
-    rosette.position.set(-0.22, 0.22, 0.33);
+    rosette.position.set(-0.04, 0.36, 0.28);
     g.add(rosette);
-    addBox(0.58, 0.065, 0.065, m.brass, 0.04, 0.22, 0.42);
-    addBox(0.07, 0.065, 0.12, m.brass, -0.22, 0.22, 0.38);
+    addBox(0.38, 0.048, 0.048, m.brass, 0.14, 0.36, 0.34);
+
+    // Right: Architectural botanical planter (Artificial Plants & Vertical Greenery)
+    const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.15, 0.32, 24), m.calacatta);
+    pot.position.set(0.68, 0.33, -0.02);
+    g.add(pot);
+    const potRim = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.015, 10, 28), m.brass);
+    potRim.rotation.x = Math.PI / 2;
+    potRim.position.set(0.68, 0.49, -0.02);
+    g.add(potRim);
+    const foliageMat = new THREE.MeshStandardMaterial({ color: 0x3b6e4c, roughness: 0.58, metalness: 0.04 });
+    for (let k = 0; k < 5; k++) {
+      const a = (k / 5) * Math.PI * 2;
+      const leaf = new THREE.Mesh(new THREE.DodecahedronGeometry(0.13 - k * 0.008, 0), foliageMat);
+      leaf.position.set(0.68 + Math.cos(a) * 0.08, 0.62 + (k % 2) * 0.12, -0.02 + Math.sin(a) * 0.08);
+      g.add(leaf);
+    }
 
     update = (t) => {
       chandelier.rotation.y = t * 0.22;
       chandelier.position.y = 2.32 + Math.sin(t * 1.1) * 0.025;
+      sculpture.rotation.y = t * 0.55;
+      sculpture.rotation.x = Math.sin(t * 0.8) * 0.18;
+      scRing.rotation.y = -t * 0.42;
+      scRing.rotation.x = Math.PI * 0.28;
     };
-  } else {
-    // Facades, Outdoor Teak Deck & Stepped PU Cornice Pavilion
-    // Teak outdoor terrace deck with brass edge trim
-    addBox(2.2, 0.14, 1.55, m.teak, 0, 0.07, 0.08);
-    addBox(2.24, 0.025, 1.59, m.brass, 0, 0.15, 0.08);
-    // Deep architectural smoked-bronze tower core + glowing recessed floor plates
-    addBox(1.42, 2.02, 1.0, m.bronzeDark, 0, 1.16, -0.06);
-    for (let fl = 0; fl < 5; fl++) {
-      const fy = 0.42 + fl * 0.36;
-      addBox(1.46, 0.11, 1.04, m.glowWarm, 0, fy, -0.06);
-      addBox(1.48, 0.04, 1.06, m.bronzeDark, 0, fy + 0.1, -0.06);
+  } else if (id === "furniture") {
+    // Outdoors & Indoor Furnitures: Sculptural bouclé indoor lounge, marble table, brass lamp & modern poolside lounger
+    // Dual-zone architectural travertine & warm oak terrace deck
+    addBox(2.26, 0.12, 1.62, m.calacatta, 0, 0.06, 0);
+    addBox(2.3, 0.026, 1.66, m.brass, 0, 0.13, 0);
+    // Subtle infinity-pool water strip along front-right outdoor zone
+    const poolMat = new THREE.MeshPhysicalMaterial({
+      color: 0x2c8ba6,
+      roughness: 0.08,
+      metalness: 0.05,
+      clearcoat: 1.0,
+      transparent: true,
+      opacity: 0.86,
+    });
+    addBox(0.95, 0.04, 0.46, poolMat, 0.56, 0.145, 0.52);
+
+    // Indoor Luxury Curved Sofa (ivory bouclé cushions + wooden plinth base)
+    const fabricMat = new THREE.MeshStandardMaterial({ color: 0xf4eee2, roughness: 0.85, metalness: 0.02 });
+    const sofaGroup = new THREE.Group();
+    sofaGroup.position.set(-0.36, 0.14, -0.34);
+    g.add(sofaGroup);
+    addBox(1.36, 0.1, 0.64, m.oak, 0, 0.07, 0, sofaGroup); // Recessed wood frame
+    addBox(1.32, 0.22, 0.58, fabricMat, 0, 0.22, 0.02, sofaGroup); // Plush seat cushion
+    addBox(1.34, 0.42, 0.16, fabricMat, 0, 0.44, -0.22, sofaGroup); // Sculpted backrest
+    addBox(0.16, 0.34, 0.58, fabricMat, -0.6, 0.38, 0.02, sofaGroup); // Left arm
+    addBox(0.16, 0.34, 0.58, fabricMat, 0.6, 0.38, 0.02, sofaGroup); // Right arm
+    // Accent bronze pillow blocks
+    const pillow1 = addBox(0.24, 0.2, 0.08, m.brassMatte, -0.38, 0.42, -0.08, sofaGroup);
+    pillow1.rotation.z = 0.16;
+    const pillow2 = addBox(0.24, 0.2, 0.08, m.terracotta, 0.36, 0.42, -0.08, sofaGroup);
+    pillow2.rotation.z = -0.14;
+
+    // Monolithic Honed Calacatta Marble Coffee Table
+    addBox(0.86, 0.08, 0.48, m.calacatta, -0.36, 0.42, 0.34);
+    addBox(0.14, 0.28, 0.38, m.calacatta, -0.62, 0.26, 0.34);
+    addBox(0.14, 0.28, 0.38, m.calacatta, -0.1, 0.26, 0.34);
+    // Decorative brass centerpiece bowl on coffee table
+    const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.06, 0.07, 20), m.brass);
+    bowl.position.set(-0.36, 0.5, 0.34);
+    g.add(bowl);
+
+    // Sleek 24K Brass Arched Floor Lamp beside indoor sofa
+    const lampBase = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 0.05, 24), m.nero);
+    lampBase.position.set(-0.98, 0.16, -0.42);
+    g.add(lampBase);
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.022, 1.56, 12), m.brass);
+    pole.position.set(-0.98, 0.94, -0.42);
+    g.add(pole);
+    addBox(0.42, 0.026, 0.026, m.brass, -0.78, 1.71, -0.36);
+    const shade = new THREE.Mesh(new THREE.SphereGeometry(0.13, 20, 16), m.glowWarm);
+    shade.position.set(-0.6, 1.62, -0.32);
+    g.add(shade);
+
+    // Outdoor Modern Poolside Sun Lounger (right terrace)
+    const lounger = new THREE.Group();
+    lounger.position.set(0.66, 0.14, -0.16);
+    lounger.rotation.y = -0.22;
+    g.add(lounger);
+    addBox(0.56, 0.06, 1.16, m.oak, 0, 0.14, 0, lounger);
+    // Legs
+    for (const [lx, lz] of [[-0.24, -0.48], [0.24, -0.48], [-0.24, 0.48], [0.24, 0.48]]) {
+      addBox(0.05, 0.14, 0.05, m.bronzeDark, lx, 0.07, lz, lounger);
     }
-    // Parametric twisted terracotta & limestone FRP vertical facade fins (front + sides)
-    const finCount = 11;
-    const fins: THREE.Mesh[] = [];
-    for (let i = 0; i < finCount; i++) {
-      const t = i / (finCount - 1) - 0.5;
-      const fin = addBox(
-        0.085,
-        2.12,
-        0.28,
-        i % 3 === 0 ? m.plaster : m.terracotta,
-        t * 1.48,
-        1.21,
-        0.52
-      );
-      fin.rotation.y = t * 0.72;
-      fins.push(fin);
-    }
-    for (let i = 0; i < 6; i++) {
-      const t = i / 5 - 0.5;
-      addBox(0.24, 2.12, 0.08, i % 2 === 0 ? m.terracotta : m.plaster, 0.78, 1.21, -0.06 + t * 0.92);
-      addBox(0.24, 2.12, 0.08, i % 2 === 0 ? m.terracotta : m.plaster, -0.78, 1.21, -0.06 + t * 0.92);
-    }
-    // Classical stepped PU cornice crown moulding
-    addBox(1.84, 0.08, 1.38, m.plaster, 0, 2.29, -0.02);
-    addBox(2.0, 0.09, 1.54, m.plaster, 0, 2.38, -0.02);
-    addBox(2.08, 0.04, 1.62, m.brass, 0, 2.44, -0.02);
+    // Flat cushion & inclined backrest
+    addBox(0.5, 0.07, 0.72, fabricMat, 0, 0.2, 0.18, lounger);
+    const backRest = new THREE.Group();
+    backRest.position.set(0, 0.2, -0.2);
+    backRest.rotation.x = 0.56;
+    lounger.add(backRest);
+    addBox(0.54, 0.05, 0.44, m.oak, 0, 0, -0.2, backRest);
+    addBox(0.48, 0.065, 0.4, fabricMat, 0, 0.05, -0.2, backRest);
+
+    // Architectural resort shade canopy pergola above outdoor lounger
+    const canopyPost = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.03, 1.62, 12), m.bronzeDark);
+    canopyPost.position.set(0.95, 0.94, -0.58);
+    g.add(canopyPost);
+    const umbrella = new THREE.Mesh(new THREE.ConeGeometry(0.76, 0.18, 8), fabricMat);
+    umbrella.position.set(0.68, 1.72, -0.32);
+    g.add(umbrella);
+    const umbrellaCap = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.04, 12), m.brass);
+    umbrellaCap.position.set(0.68, 1.82, -0.32);
+    g.add(umbrellaCap);
 
     update = (t) => {
-      fins.forEach((fin, idx) => {
-        const norm = idx / (finCount - 1) - 0.5;
-        fin.rotation.y = norm * 0.72 + Math.sin(t * 1.1 + idx * 0.35) * 0.12;
-      });
+      const mat = shade.material as THREE.MeshStandardMaterial;
+      mat.emissiveIntensity = 1.3 + Math.sin(t * 1.8) * 0.25;
+      umbrella.rotation.y = Math.sin(t * 0.6) * 0.06;
+    };
+  } else {
+    // Division 09: Advertisement Services (Curved Architectural DOOH LED Billboard, Cantilever Unipole & Backlit Totem)
+    // Sleek polished stone metropolitan plaza plinth
+    addBox(2.26, 0.14, 1.56, m.nero, 0, 0.07, 0);
+    addBox(2.3, 0.026, 1.6, m.brass, 0, 0.15, 0);
+
+    // Architectural glass & bronze building podium supporting a monumental curved DOOH LED Billboard
+    addBox(1.54, 1.86, 0.86, m.bronzeDark, -0.24, 1.08, -0.26);
+    // Warm architectural retail storefront windows along base
+    for (let i = 0; i < 4; i++) {
+      addBox(0.28, 0.42, 0.04, m.glowWarm, -0.74 + i * 0.34, 0.42, 0.18);
+    }
+
+    // Procedural animated-look high-brightness DOOH LED billboard texture (24K gold ribbons on deep midnight navy)
+    const ledCanvas = document.createElement("canvas");
+    ledCanvas.width = 512;
+    ledCanvas.height = 256;
+    const lctx = ledCanvas.getContext("2d")!;
+    const bg = lctx.createLinearGradient(0, 0, 512, 256);
+    bg.addColorStop(0, "#0b1138");
+    bg.addColorStop(0.5, "#19245e");
+    bg.addColorStop(1, "#080c29");
+    lctx.fillStyle = bg;
+    lctx.fillRect(0, 0, 512, 256);
+    // Flowing golden architectural wave ribbons
+    for (let k = 0; k < 5; k++) {
+      lctx.beginPath();
+      lctx.moveTo(0, 60 + k * 34);
+      lctx.bezierCurveTo(160, 12 + k * 28, 320, 210 - k * 24, 512, 80 + k * 26);
+      lctx.strokeStyle = k % 2 === 0 ? "#f7d478" : "#d99e32";
+      lctx.lineWidth = 10 - k * 1.3;
+      lctx.stroke();
+    }
+    // Clean geometric gold framing badge
+    lctx.strokeStyle = "rgba(255, 232, 166, 0.78)";
+    lctx.lineWidth = 4;
+    lctx.strokeRect(20, 20, 472, 216);
+
+    const ledTex = new THREE.CanvasTexture(ledCanvas);
+    ledTex.colorSpace = THREE.SRGBColorSpace;
+    const ledMat = new THREE.MeshStandardMaterial({
+      map: ledTex,
+      emissiveMap: ledTex,
+      emissive: new THREE.Color(0xfff0cc),
+      emissiveIntensity: 1.15,
+      roughness: 0.16,
+      metalness: 0.15,
+    });
+
+    // Monumental curved L-wrap DOOH LED Screen mounted on tower facade
+    addBox(1.58, 0.92, 0.08, m.brass, -0.24, 1.38, 0.21); // Golden metallic bezel
+    const mainScreen = addBox(1.48, 0.82, 0.05, ledMat, -0.24, 1.38, 0.25);
+    // Wrap-around right return LED panel for signature 3D anamorphic corner billboard feel
+    addBox(0.08, 0.92, 0.62, m.brass, 0.56, 1.38, -0.06);
+    addBox(0.05, 0.82, 0.54, ledMat, 0.6, 1.38, -0.06);
+
+    // Rooftop brass structural signage frame & accent beacon
+    addBox(1.24, 0.16, 0.08, m.brass, -0.24, 2.12, 0.12);
+    addBox(1.16, 0.08, 0.05, m.glowWarm, -0.24, 2.12, 0.16);
+
+    // Right foreground: Sleek Cantilever Highway OOH Unipole Billboard
+    const unipoleGroup = new THREE.Group();
+    unipoleGroup.position.set(0.84, 0.15, 0.34);
+    g.add(unipoleGroup);
+    const poleCol = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.07, 1.48, 18), m.bronzeDark);
+    poleCol.position.set(0, 0.74, 0);
+    unipoleGroup.add(poleCol);
+    addBox(0.88, 0.52, 0.09, m.brass, -0.1, 1.56, 0, unipoleGroup);
+    const uniFace = addBox(0.8, 0.44, 0.04, ledMat, -0.1, 1.56, 0.045, unipoleGroup);
+    // Twin overhead billboard spotlights
+    for (const sx of [-0.32, 0.12]) {
+      addBox(0.04, 0.04, 0.16, m.brassMatte, sx, 1.84, 0.1, unipoleGroup);
+      addBox(0.06, 0.025, 0.05, m.glowWarm, sx, 1.82, 0.18, unipoleGroup);
+    }
+
+    // Left foreground: Illuminated Retail & Mall Backlit Glow-Box Totem
+    addBox(0.38, 0.88, 0.14, m.bronzeDark, -0.82, 0.58, 0.54);
+    addBox(0.32, 0.74, 0.04, m.glowWarm, -0.82, 0.6, 0.61);
+    addBox(0.4, 0.04, 0.16, m.brass, -0.82, 1.03, 0.54);
+
+    update = (t) => {
+      ledMat.emissiveIntensity = 1.05 + Math.sin(t * 2.1) * 0.22;
+      unipoleGroup.rotation.y = -0.25 + Math.sin(t * 0.75) * 0.14;
+      void mainScreen;
+      void uniFace;
     };
   }
 
@@ -761,8 +920,9 @@ export function MaterialTurntable3D({
       wardrobes: -0.22,
       flooring: -0.42,
       signage: -0.34,
-      "hardware-lighting": -0.2,
-      "facades-outdoors": -0.38,
+      "strategic-sourced": -0.22,
+      furniture: -0.34,
+      advertisement: -0.32,
     };
 
     // Rotation state with smooth drag inertia + gentle front-facing sway when idle
@@ -1028,7 +1188,7 @@ export function MaterialTurntable3D({
       <div className="relative z-20 flex shrink-0 flex-wrap items-center justify-between gap-2 px-4 pt-4 text-xs sm:px-6 sm:pt-5">
         <span className="inline-flex items-center gap-2 rounded-full border border-[#14100c]/12 bg-white/92 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#14100c]">
           <span className="h-1.5 w-1.5 rounded-full bg-[#7e5b24]" />
-          Division {activeIndex} / 08
+          Division {activeIndex} / 09
         </span>
         <div className="flex items-center gap-1.5">
           <span className="hidden rounded-full border border-[#14100c]/10 bg-white/88 px-3 py-1.5 text-[11px] font-medium tracking-[0.03em] text-[#574f47] sm:inline">

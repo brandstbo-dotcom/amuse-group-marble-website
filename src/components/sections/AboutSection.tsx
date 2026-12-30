@@ -12,18 +12,18 @@ const PILLARS = [
   },
   {
     icon: Factory,
-    title: "Owned Processing & Millworks",
+    title: "Owned Processing & Millwork",
     body: "Dedicated stone processing and CNC Cut-to-Size bays in Chittorgarh alongside automated modular wooden door and bespoke cabinetry lines in China — zero middlemen.",
   },
   {
     icon: Compass,
     title: "On-Ground Across 8 Nations",
-    body: "Embedded specialists inspecting every raw block, timber veneer batch, chandelier, and facade module before crating — ensuring millimeter precision on site.",
+    body: "Embedded sourcing hubs inspecting every raw block, wooden veneer batch, chandelier, and furniture consignment before crating — ensuring millimeter precision on site.",
   },
   {
     icon: ShieldCheck,
-    title: "Built for Landmark Scale",
-    body: "Trusted by India's defining developers and five-star hospitality brands for rapid turnkey delivery, Cut-to-Size minimal wastage, and enduring architectural craft.",
+    title: "Built for Global Scale",
+    body: "Trusted by global dealers, defining developers, and five-star hospitality brands for rapid turnkey delivery, Cut-to-Size minimal wastage, and enduring architectural craft.",
   },
 ];
 
@@ -38,15 +38,15 @@ export function AboutSection() {
               <p className="eyebrow-label">About Amuse Group · Amuse International</p>
               <h2 className="mt-2.5 font-display text-[clamp(2rem,3.9vw,3.35rem)] font-medium leading-[1.06] tracking-[-0.02em] text-[#14100c]">
                 Where architectural vision meets{" "}
-                <span className="italic font-normal">enduring stone &amp; timber</span>
+                <span className="italic font-normal">enduring stone &amp; wooden craft</span>
               </h2>
 
               <p className="mt-4 text-sm leading-relaxed text-[#3f3933] sm:text-[15.5px]">
-                <strong className="font-semibold text-[#14100c]">Amuse Group (Amuse International Pvt. Ltd.)</strong> was founded on a singular principle: iconic spaces deserve materials curated directly at their source, engineered with industrial precision, and delivered ready for landmark execution. What began as our foundational stone legacy in rare imported marble has evolved into an integrated eight-division architectural sourcing house serving India&apos;s finest residences, luxury hotels, and skyline developments.
+                <strong className="font-semibold text-[#14100c]">Amuse Group (Amuse International Pvt. Ltd.)</strong> was founded on a singular principle: iconic spaces deserve materials curated directly at their source, engineered with industrial precision, and delivered ready for landmark execution. What began as our foundational stone legacy in rare imported marble has evolved into an integrated nine-division architectural sourcing house serving premier residences, luxury hotels, global dealers, and skyline developments.
               </p>
 
               <p className="mt-3 text-sm leading-relaxed text-[#4a433c] sm:text-[15px]">
-                From CNC Cut-to-Size Italian Botticino and exotic backlit onyx processed in Chittorgarh to pre-assembled modular wooden doors, bespoke European kitchens, walk-in wardrobes, 3-ply engineered timber flooring, custom chandeliers, and modular facades, every material travels under one accountable hand — guided by our ethos, <em className="font-display text-base text-[#14100c]">Innovation Today. Legacy Tomorrow.</em>
+                From CNC Cut-to-Size Italian Botticino and exotic backlit onyx processed in Chittorgarh to pre-assembled modular wooden doors, bespoke European kitchens, walk-in wardrobes, 3-ply engineered wooden flooring, strategic sourced products, outdoors &amp; indoor furnitures, and 360° advertisement services, every deliverable travels under one accountable hand — guided by our ethos, <em className="font-display text-base text-[#14100c]">Innovation Today. Legacy Tomorrow.</em>
               </p>
 
               <div className="mt-6 grid gap-3.5 sm:grid-cols-2">
@@ -96,7 +96,7 @@ export function AboutSection() {
                     </p>
                   </div>
                   <span className="rounded-full border border-white/25 bg-white/12 px-3 py-1 text-[11px] font-medium backdrop-blur-md">
-                    Delhi NCR · 8 Nations
+                    8 Global Hubs
                   </span>
                 </div>
               </div>
@@ -104,8 +104,8 @@ export function AboutSection() {
               <div className="mt-3.5 grid grid-cols-3 divide-x divide-[#14100c]/10 rounded-xl border border-[#14100c]/10 bg-[#faf9f6] text-center">
                 {[
                   { v: "2", k: "Dedicated plants" },
+                  { v: "9", k: "Core divisions" },
                   { v: "8", k: "Global hubs" },
-                  { v: "18+", k: "Iconic partners" },
                 ].map((s) => (
                   <div key={s.k} className="px-2 py-3">
                     <p className="font-display text-2xl font-semibold leading-none text-[#14100c]">

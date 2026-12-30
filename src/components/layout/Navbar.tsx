@@ -1,17 +1,19 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowUpRight, Phone, Mail } from "lucide-react";
+import { SITE_INFO } from "@/lib/data";
 import { asset, cn } from "@/lib/utils";
 
 const NAV_LINKS = [
   { label: "About", href: "#about" },
   { label: "Collections", href: "#collections" },
+  { label: "Catalogs", href: "#catalogs" },
   { label: "Engineering", href: "#engineering" },
   { label: "Gallery", href: "#gallery" },
   { label: "Factories", href: "#factories" },
   { label: "Global Network", href: "#global-network" },
-  { label: "Contact", href: "#contact" },
+  { label: "Contact", href: "#inquiry-form" },
 ];
 
 export function Navbar() {
@@ -57,7 +59,7 @@ export function Navbar() {
         style={{ paddingTop: "env(safe-area-inset-top)" }}
       >
         <div className="mx-auto flex h-[72px] max-w-[1400px] items-center justify-between gap-4 px-4 sm:h-[76px] sm:px-6 lg:px-10">
-          {/* Official Emblem + Editorial Serif Wordmark */}
+          {/* Official Clickable Emblem + Editorial Serif Wordmark */}
           <a
             href="#top"
             className="group flex shrink-0 items-center gap-3 whitespace-nowrap rounded-lg py-1"
@@ -65,7 +67,7 @@ export function Navbar() {
           >
             <img
               src={asset("/images/amuse-emblem.webp")}
-              alt="Amuse Group emblem"
+              alt="Amuse Group official emblem"
               width={52}
               height={32}
               className="h-8 w-auto shrink-0 object-contain transition-transform duration-200 group-hover:scale-105 sm:h-9"
@@ -80,16 +82,16 @@ export function Navbar() {
             </span>
           </a>
 
-          {/* Clean Right-Aligned Desktop Navigation (no phone icon or Request CTA clutter) */}
+          {/* Clean Right-Aligned Desktop Navigation */}
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-1 lg:flex xl:gap-2"
+            className="hidden items-center gap-0.5 lg:flex xl:gap-1.5"
           >
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="relative whitespace-nowrap px-3 py-2 text-[13.5px] font-medium tracking-[0.01em] text-[#3f3933] transition-colors duration-150 after:absolute after:bottom-1 after:left-3 after:right-3 after:h-px after:origin-left after:scale-x-0 after:bg-[#7e5b24] after:transition-transform after:duration-200 hover:text-[#14100c] hover:after:scale-x-100 xl:px-4 xl:after:left-4 xl:after:right-4"
+                className="relative whitespace-nowrap px-2.5 py-2 text-[13px] font-medium tracking-[0.01em] text-[#3f3933] transition-colors duration-150 after:absolute after:bottom-1 after:left-2.5 after:right-2.5 after:h-px after:origin-left after:scale-x-0 after:bg-[#b88424] after:transition-transform after:duration-200 hover:text-[#14100c] hover:after:scale-x-100 xl:px-3.5 xl:text-[13.5px] xl:after:left-3.5 xl:after:right-3.5"
               >
                 {link.label}
               </a>
@@ -130,17 +132,21 @@ export function Navbar() {
             onClick={() => setMobileOpen(false)}
           />
           <div
-            className="absolute right-0 top-0 flex h-full w-[min(86vw,360px)] flex-col border-l border-[#14100c]/12 bg-[#faf9f6] p-6 shadow-2xl"
+            className="absolute right-0 top-0 flex h-full w-[min(86vw,360px)] flex-col overflow-y-auto border-l border-[#c59638]/25 bg-[#fdfbf7] p-6 shadow-2xl"
             style={{
               paddingTop: "max(1.5rem, env(safe-area-inset-top))",
               paddingBottom: "max(1.5rem, env(safe-area-inset-bottom))",
             }}
           >
-            <div className="flex items-center justify-between border-b border-[#14100c]/10 pb-4">
-              <div className="flex items-center gap-2.5">
+            <div className="flex items-center justify-between border-b border-[#c59638]/20 pb-4">
+              <a
+                href="#top"
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center gap-2.5"
+              >
                 <img
                   src={asset("/images/amuse-emblem.webp")}
-                  alt=""
+                  alt="Amuse Group"
                   width={38}
                   height={24}
                   className="h-6 w-auto object-contain"
@@ -148,7 +154,7 @@ export function Navbar() {
                 <span className="font-display text-xl font-semibold text-[#14100c]">
                   Amuse Group
                 </span>
-              </div>
+              </a>
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
@@ -159,27 +165,46 @@ export function Navbar() {
               </button>
             </div>
 
-            <nav className="mt-5 flex flex-col divide-y divide-[#14100c]/8" aria-label="Mobile navigation">
+            <nav className="mt-4 flex flex-col divide-y divide-[#c59638]/14" aria-label="Mobile navigation">
               {NAV_LINKS.map((link, idx) => (
                 <a
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="flex min-h-[50px] items-center justify-between py-3 text-base font-medium text-[#14100c] transition-colors hover:text-[#7e5b24]"
+                  className="flex min-h-[48px] items-center justify-between py-2.5 text-base font-medium text-[#14100c] transition-colors hover:text-[#946819]"
                 >
                   <span className="flex items-baseline gap-3">
-                    <span className="font-display text-sm text-[#7e5b24]">
+                    <span className="font-display text-sm text-[#946819]">
                       0{idx + 1}
                     </span>
                     <span>{link.label}</span>
                   </span>
-                  <ArrowUpRight size={16} className="text-[#7e5b24]" aria-hidden="true" />
+                  <ArrowUpRight size={16} className="text-[#946819]" aria-hidden="true" />
                 </a>
               ))}
             </nav>
 
-            <div className="mt-auto border-t border-[#14100c]/10 pt-5">
-              <p className="text-xs leading-relaxed text-[#645c53]">
+            <div className="mt-auto space-y-2.5 border-t border-[#c59638]/20 pt-5 text-xs text-[#4a433c]">
+              <div className="flex flex-col gap-1.5">
+                {SITE_INFO.phones.map((ph) => (
+                  <a
+                    key={ph}
+                    href={`tel:${ph.replace(/\s+/g, "")}`}
+                    className="inline-flex items-center gap-2 font-medium text-[#14100c] hover:text-[#946819]"
+                  >
+                    <Phone size={13} className="text-[#946819]" aria-hidden="true" />
+                    <span>{ph}</span>
+                  </a>
+                ))}
+                <a
+                  href={`mailto:${SITE_INFO.email}`}
+                  className="inline-flex items-center gap-2 font-medium text-[#14100c] hover:text-[#946819]"
+                >
+                  <Mail size={13} className="text-[#946819]" aria-hidden="true" />
+                  <span>{SITE_INFO.email}</span>
+                </a>
+              </div>
+              <p className="pt-1 text-[11px] leading-relaxed text-[#645c53]">
                 Amuse International Pvt. Ltd. · Strategic sourcing across 8 nations.
               </p>
             </div>

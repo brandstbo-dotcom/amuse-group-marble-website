@@ -5,10 +5,10 @@ export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Amuse Group — White & Gold Marble Edition",
-    short_name: "Amuse Marble",
+    name: "Amuse Group — Luxury Architectural Materials & Strategic Sourcing",
+    short_name: "Amuse Group",
     description:
-      "Building Tomorrow's Luxury Today — White & Gold Marble Edition featuring imported marble, modular doors, bespoke kitchens, wardrobes, flooring, signage, lighting & facades.",
+      "Building Tomorrow's Luxury Today — Imported marble, modular wooden doors, bespoke kitchens, wardrobes, wooden flooring, signage, strategic sourced products, outdoors & indoor furnitures, and advertisement services.",
     start_url: asset("/"),
     display: "standalone",
     background_color: "#fdfbf7",

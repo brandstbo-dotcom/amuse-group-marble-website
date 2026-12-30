@@ -1,12 +1,13 @@
 export type DivisionId =
   | "marble"
   | "doors"
-  | "signage"
   | "kitchens"
   | "wardrobes"
   | "flooring"
-  | "hardware-lighting"
-  | "facades-outdoors";
+  | "signage"
+  | "strategic-sourced"
+  | "furniture"
+  | "advertisement";
 
 export interface Division {
   id: DivisionId;
@@ -22,6 +23,20 @@ export interface Division {
   notableClients: string[];
   turntableCaption: string;
   turntableDetail: string;
+  catalogSlugs: string[];
+}
+
+export interface CatalogItem {
+  slug: string;
+  title: string;
+  category: string;
+  description: string;
+  pages: number;
+  sizeMB: string;
+  pdf: string;
+  cover: string;
+  previews: string[];
+  divisions: DivisionId[];
 }
 
 export const SITE_INFO = {
@@ -30,9 +45,13 @@ export const SITE_INFO = {
   tagline: "Building Tomorrow's Luxury Today",
   subTagline: "Strategic Sourcing Journey",
   email: "info@amusegroup.in",
-  phones: ["+91 7550171123", "+91 9999171333", "+91 9999014334"],
-  websites: ["https://woodmarksurfaces.com", "https://www.kiwaad.com"],
-  url: "https://woodmarksurfaces.com",
+  phones: ["+91 99587 97259", "+91 99114 99945"],
+  websites: [
+    { label: "www.woodmarksurfaces.com", href: "https://woodmarksurfaces.com/" },
+    { label: "www.kiwaad.com", href: "https://www.kiwaad.com/" },
+    { label: "www.papersipcompany.com", href: "https://papersipcompany.com/" },
+  ],
+  url: "https://brandstbo-dotcom.github.io/amuse-group-marble-website",
   presenceCountries: [
     "India",
     "China",
@@ -51,7 +70,7 @@ export const SITE_INFO = {
       address: "A 2617, Greenfields Colony, Faridabad, Haryana – 121003, India",
       city: "Faridabad, Delhi NCR",
       pin: "121003",
-      phone: "+91 7550171123",
+      phone: "+91 99587 97259",
       hours: "Mon – Sat, 9:30 AM – 6:30 PM IST",
       lat: 28.46217,
       lng: 77.29626,
@@ -60,25 +79,245 @@ export const SITE_INFO = {
       directionsUrl:
         "https://www.google.com/maps/search/?api=1&query=A+2617,+Greenfields+Colony,+Faridabad,+Haryana+121003,+India",
     },
-    {
-      id: "gurgaon",
-      label: "Registered Office — Gurugram",
-      shortLabel: "Gurugram Office",
-      address:
-        "Unit No. 1, Near KIIT College, Bhadkni, Maruti Kunj, Gurgaon – 122102, India",
-      city: "Gurugram, Delhi NCR",
-      pin: "122102",
-      phone: "+91 9999171333",
-      hours: "Mon – Sat, 9:30 AM – 6:30 PM IST",
-      lat: 28.3302,
-      lng: 77.0875,
-      mapEmbedUrl:
-        "https://www.google.com/maps?q=KIIT+College,+Maruti+Kunj,+Bhondsi,+Gurgaon+122102,+India&output=embed",
-      directionsUrl:
-        "https://www.google.com/maps/search/?api=1&query=KIIT+College,+Maruti+Kunj,+Bhondsi,+Gurgaon+122102,+India",
-    },
   ],
 };
+
+export const CATALOGS: CatalogItem[] = [
+  {
+    slug: "amuse-company-profile",
+    title: "Amuse Group Company Profile",
+    category: "Marble & Corporate Overview",
+    description:
+      "Complete architectural sourcing profile spanning imported Italian & exotic marble, CNC Cut-to-Size stone processing, modular doors, cabinetry, flooring, and our global operations.",
+    pages: 47,
+    sizeMB: "3.7 MB",
+    pdf: "/catalogs/amuse-company-profile.pdf",
+    cover: "/images/catalogs/amuse-company-profile/cover.webp",
+    previews: [
+      "/images/catalogs/amuse-company-profile/cover.webp",
+      "/images/catalogs/amuse-company-profile/preview-1.webp",
+      "/images/catalogs/amuse-company-profile/preview-2.webp",
+      "/images/catalogs/amuse-company-profile/preview-3.webp",
+    ],
+    divisions: ["marble", "kitchens", "wardrobes"],
+  },
+  {
+    slug: "kiwaad-doors-portfolio",
+    title: "KIWAAD Modular Doors Portfolio",
+    category: "Modular Door Systems",
+    description:
+      "Pre-assembled modular wooden, veneer, high-gloss, WPC, HPL, LVL, and steel-wooden door systems engineered with multi-chamber frames and acoustic core infillings.",
+    pages: 55,
+    sizeMB: "3.1 MB",
+    pdf: "/catalogs/kiwaad-doors-portfolio.pdf",
+    cover: "/images/catalogs/kiwaad-doors-portfolio/cover.webp",
+    previews: [
+      "/images/catalogs/kiwaad-doors-portfolio/cover.webp",
+      "/images/catalogs/kiwaad-doors-portfolio/preview-1.webp",
+      "/images/catalogs/kiwaad-doors-portfolio/preview-2.webp",
+      "/images/catalogs/kiwaad-doors-portfolio/preview-3.webp",
+    ],
+    divisions: ["doors"],
+  },
+  {
+    slug: "woodmark-surfaces-catalog",
+    title: "Woodmark Surfaces Catalog",
+    category: "Wooden Flooring & Surfaces",
+    description:
+      "Architectural engineered wooden flooring, solid hardwood, laminated planks, SPC waterproof collections, and designer interior surfaces for global developments.",
+    pages: 124,
+    sizeMB: "5.4 MB",
+    pdf: "/catalogs/woodmark-surfaces-catalog.pdf",
+    cover: "/images/catalogs/woodmark-surfaces-catalog/cover.webp",
+    previews: [
+      "/images/catalogs/woodmark-surfaces-catalog/cover.webp",
+      "/images/catalogs/woodmark-surfaces-catalog/preview-1.webp",
+      "/images/catalogs/woodmark-surfaces-catalog/preview-2.webp",
+      "/images/catalogs/woodmark-surfaces-catalog/preview-3.webp",
+    ],
+    divisions: ["flooring", "kitchens", "wardrobes"],
+  },
+  {
+    slug: "sourcing-excellence-china",
+    title: "Sourcing Excellence from China",
+    category: "Strategic Sourced Products",
+    description:
+      "Factory-direct turnkey procurement covering bespoke modular kitchens, architectural fixtures, decorative greenery, robotic equipment, and wellness hardware.",
+    pages: 15,
+    sizeMB: "1.2 MB",
+    pdf: "/catalogs/sourcing-excellence-china.pdf",
+    cover: "/images/catalogs/sourcing-excellence-china/cover.webp",
+    previews: [
+      "/images/catalogs/sourcing-excellence-china/cover.webp",
+      "/images/catalogs/sourcing-excellence-china/preview-1.webp",
+      "/images/catalogs/sourcing-excellence-china/preview-2.webp",
+      "/images/catalogs/sourcing-excellence-china/preview-3.webp",
+    ],
+    divisions: ["marble", "kitchens", "wardrobes", "strategic-sourced"],
+  },
+  {
+    slug: "amuse-lighting-portfolio",
+    title: "Architectural Lighting Portfolio",
+    category: "Strategic Sourced Products",
+    description:
+      "Bespoke hotel lobby chandeliers, linear architectural luminaires, and sculptural brass-and-crystal lighting engineered in association with Kinglong Lighting.",
+    pages: 89,
+    sizeMB: "6.6 MB",
+    pdf: "/catalogs/amuse-lighting-portfolio.pdf",
+    cover: "/images/catalogs/amuse-lighting-portfolio/cover.webp",
+    previews: [
+      "/images/catalogs/amuse-lighting-portfolio/cover.webp",
+      "/images/catalogs/amuse-lighting-portfolio/preview-1.webp",
+      "/images/catalogs/amuse-lighting-portfolio/preview-2.webp",
+      "/images/catalogs/amuse-lighting-portfolio/preview-3.webp",
+    ],
+    divisions: ["strategic-sourced"],
+  },
+  {
+    slug: "amuse-sculptures",
+    title: "Amuse Sculptures Catalog",
+    category: "Strategic Sourced Products",
+    description:
+      "Monumental mirror-polished stainless steel, plated gold geometric, and custom outdoor landmark sculptures crafted for plazas, resorts, and grand atriums.",
+    pages: 14,
+    sizeMB: "1.7 MB",
+    pdf: "/catalogs/amuse-sculptures.pdf",
+    cover: "/images/catalogs/amuse-sculptures/cover.webp",
+    previews: [
+      "/images/catalogs/amuse-sculptures/cover.webp",
+      "/images/catalogs/amuse-sculptures/preview-1.webp",
+      "/images/catalogs/amuse-sculptures/preview-2.webp",
+      "/images/catalogs/amuse-sculptures/preview-3.webp",
+    ],
+    divisions: ["strategic-sourced"],
+  },
+  {
+    slug: "amuse-articrafts",
+    title: "Articrafts & Décor Catalog",
+    category: "Strategic Sourced Products",
+    description:
+      "Curated artisanal décor accents, luxury hotel tabletop installations, and architectural objets sourced directly from specialist workshops.",
+    pages: 19,
+    sizeMB: "1.5 MB",
+    pdf: "/catalogs/amuse-articrafts.pdf",
+    cover: "/images/catalogs/amuse-articrafts/cover.webp",
+    previews: [
+      "/images/catalogs/amuse-articrafts/cover.webp",
+      "/images/catalogs/amuse-articrafts/preview-1.webp",
+      "/images/catalogs/amuse-articrafts/preview-2.webp",
+      "/images/catalogs/amuse-articrafts/preview-3.webp",
+    ],
+    divisions: ["strategic-sourced"],
+  },
+  {
+    slug: "amuse-artificial-plants",
+    title: "Artificial Plants & Vertical Gardens",
+    category: "Strategic Sourced Products",
+    description:
+      "Lifelike maintenance-free botanical trees, living vertical green walls, and UV-resistant outdoor landscaping greenery for commercial and hospitality spaces.",
+    pages: 29,
+    sizeMB: "2.7 MB",
+    pdf: "/catalogs/amuse-artificial-plants.pdf",
+    cover: "/images/catalogs/amuse-artificial-plants/cover.webp",
+    previews: [
+      "/images/catalogs/amuse-artificial-plants/cover.webp",
+      "/images/catalogs/amuse-artificial-plants/preview-1.webp",
+      "/images/catalogs/amuse-artificial-plants/preview-2.webp",
+      "/images/catalogs/amuse-artificial-plants/preview-3.webp",
+    ],
+    divisions: ["strategic-sourced"],
+  },
+  {
+    slug: "amuse-indoor-furniture",
+    title: "Indoor Furniture Collection",
+    category: "Outdoors & Indoor Furnitures",
+    description:
+      "Contemporary luxury living sofas, marble dining tables, sculptural lounge chairs, and bespoke hospitality interior furniture.",
+    pages: 103,
+    sizeMB: "6.7 MB",
+    pdf: "/catalogs/amuse-indoor-furniture.pdf",
+    cover: "/images/catalogs/amuse-indoor-furniture/cover.webp",
+    previews: [
+      "/images/catalogs/amuse-indoor-furniture/cover.webp",
+      "/images/catalogs/amuse-indoor-furniture/preview-1.webp",
+      "/images/catalogs/amuse-indoor-furniture/preview-2.webp",
+      "/images/catalogs/amuse-indoor-furniture/preview-3.webp",
+    ],
+    divisions: ["furniture"],
+  },
+  {
+    slug: "amuse-office-furniture",
+    title: "Office Furniture Catalog",
+    category: "Outdoors & Indoor Furnitures",
+    description:
+      "Executive boardroom suites, ergonomic workstations, acoustic lounge pods, and commercial hospitality office seating.",
+    pages: 134,
+    sizeMB: "5.3 MB",
+    pdf: "/catalogs/amuse-office-furniture.pdf",
+    cover: "/images/catalogs/amuse-office-furniture/cover.webp",
+    previews: [
+      "/images/catalogs/amuse-office-furniture/cover.webp",
+      "/images/catalogs/amuse-office-furniture/preview-1.webp",
+      "/images/catalogs/amuse-office-furniture/preview-2.webp",
+      "/images/catalogs/amuse-office-furniture/preview-3.webp",
+    ],
+    divisions: ["furniture"],
+  },
+  {
+    slug: "amuse-street-furniture",
+    title: "Street & Outdoor Furniture Catalog",
+    category: "Outdoors & Indoor Furnitures",
+    description:
+      "Weather-resistant modern poolside loungers, architectural plaza benches, pergolas, planters, and resort outdoor collections.",
+    pages: 58,
+    sizeMB: "4.2 MB",
+    pdf: "/catalogs/amuse-street-furniture.pdf",
+    cover: "/images/catalogs/amuse-street-furniture/cover.webp",
+    previews: [
+      "/images/catalogs/amuse-street-furniture/cover.webp",
+      "/images/catalogs/amuse-street-furniture/preview-1.webp",
+      "/images/catalogs/amuse-street-furniture/preview-2.webp",
+      "/images/catalogs/amuse-street-furniture/preview-3.webp",
+    ],
+    divisions: ["furniture"],
+  },
+  {
+    slug: "papersip-signage-portfolio",
+    title: "Papersip Signage Portfolio",
+    category: "Architectural Signage & Media",
+    description:
+      "Illuminated architectural wayfinding totems, monolithic campus pylons, rooftop sky-signage, and mall environmental graphics.",
+    pages: 52,
+    sizeMB: "3.8 MB",
+    pdf: "/catalogs/papersip-signage-portfolio.pdf",
+    cover: "/images/catalogs/papersip-signage-portfolio/cover.webp",
+    previews: [
+      "/images/catalogs/papersip-signage-portfolio/cover.webp",
+      "/images/catalogs/papersip-signage-portfolio/preview-1.webp",
+      "/images/catalogs/papersip-signage-portfolio/preview-2.webp",
+      "/images/catalogs/papersip-signage-portfolio/preview-3.webp",
+    ],
+    divisions: ["signage", "advertisement"],
+  },
+  {
+    slug: "papersip-credentials",
+    title: "Papersip Advertising Credentials",
+    category: "Advertisement Services",
+    description:
+      "Full-spectrum 360° advertising agency credentials covering OOH billboards, unipoles, DOOH LED displays, print, radio, retail branding, wall murals, and live events.",
+    pages: 22,
+    sizeMB: "1.3 MB",
+    pdf: "/catalogs/papersip-credentials.pdf",
+    cover: "/images/catalogs/papersip-credentials/cover.webp",
+    previews: [
+      "/images/catalogs/papersip-credentials/cover.webp",
+      "/images/catalogs/papersip-credentials/preview-1.webp",
+      "/images/catalogs/papersip-credentials/preview-2.webp",
+      "/images/catalogs/papersip-credentials/preview-3.webp",
+    ],
+    divisions: ["advertisement"],
+  },
+];
 
 export const DIVISIONS: Division[] = [
   {
@@ -91,7 +330,7 @@ export const DIVISIONS: Division[] = [
       "Hand-selected natural marble and rare exotic slabs sourced directly from renowned quarries across India, Italy, Greece, Spain, Turkey, and Brazil. Delivered as flawless book-matched slabs or precision CNC Cut-to-Size (C2S) ready-to-lay tiles for luxury residences and landmark hospitality projects.",
     image: "/images/cat-marble.webp",
     imageAlt:
-      "Amuse Group private marble gallery displaying Calacatta Gold, Rosso Levanto, and emerald marble slabs on dark walnut racks",
+      "Amuse Group private marble gallery displaying Calacatta Gold, Rosso Levanto, and emerald marble slabs",
     highlights: [
       "Direct quarry sourcing — Botticino, Calacatta, onyx & rare veined slabs",
       "Vacuum-treated blocks (up to 5 simultaneously) before gang-sawing",
@@ -100,22 +339,15 @@ export const DIVISIONS: Division[] = [
     ],
     originsOrTypes: ["India", "Italy", "Greece", "Spain", "Brazil", "Turkey"],
     notableClients: [
-      "DLF",
-      "Emaar",
-      "Elan",
-      "Amrita",
-      "IREO",
-      "Godrej",
-      "Krisumi",
-      "Kalpataru",
-      "Trident",
-      "32nd Milestone",
-      "Oberoi",
-      "Whiteland",
+      "Luxury Residences",
+      "5-Star Hospitality",
+      "Signature Commercial Lobbies",
+      "Landmark Developments",
     ],
     turntableCaption: "Sculptural Marble Slab Trio",
     turntableDetail:
-      "Calacatta Gold, Nero Marquina & Rosso Levanto slabs racked on smoked walnut with brass inlays.",
+      "Calacatta Gold, Nero Marquina & Rosso Levanto slabs framed in brushed 24K brass on a polished Calacatta plinth.",
+    catalogSlugs: ["amuse-company-profile", "sourcing-excellence-china"],
   },
   {
     id: "doors",
@@ -131,8 +363,8 @@ export const DIVISIONS: Division[] = [
     highlights: [
       "Pre-assembled factory-finished shutter & multi-chamber frame",
       "Veneer, High-Gloss Veneer, Steel-Wooden, WPC, HPL, LVL & Louvered",
-      "Engineered solid timber, tubular particleboard, acoustic foam & honeycomb cores",
-      "Dedicated KIWAAD / millworks export facility with crated protection",
+      "Engineered solid wooden strip, tubular particleboard, acoustic foam & honeycomb cores",
+      "Dedicated KIWAAD millwork export facility with crated protection",
     ],
     originsOrTypes: [
       "Veneer Doors",
@@ -144,17 +376,15 @@ export const DIVISIONS: Division[] = [
       "LVL",
     ],
     notableClients: [
-      "DLF",
-      "Emaar",
-      "Elan",
-      "Amrita",
-      "IREO",
-      "Krisumi",
-      "Kalpataru",
+      "High-Rise Towers",
+      "Luxury Villas",
+      "Hospitality Suites",
+      "Healthcare Campuses",
     ],
     turntableCaption: "Fluted Walnut Pivot Entrance",
     turntableDetail:
-      "Double-leaf book-matched walnut & teak door with circular solid-brass pull and recessed jamb frame.",
+      "Double-leaf book-matched fluted wooden door with circular solid-brass pull and recessed architectural portal.",
+    catalogSlugs: ["kiwaad-doors-portfolio", "amuse-company-profile"],
   },
   {
     id: "kitchens",
@@ -180,10 +410,11 @@ export const DIVISIONS: Division[] = [
       "Veneer & Fluted",
       "Matte Lacquer",
     ],
-    notableClients: ["Shushma Buildtech", "Ajay Landmark Group", "Krisumi"],
+    notableClients: ["Bespoke Residences", "Residential Towers", "Penthouse Suites"],
     turntableCaption: "Monolithic Kitchen Island",
     turntableDetail:
-      "Fluted smoked-walnut base topped with honed Calacatta waterfall stone and warm recessed cove lighting.",
+      "Fluted wooden base topped with honed Calacatta waterfall stone and warm recessed cove lighting.",
+    catalogSlugs: ["sourcing-excellence-china", "woodmark-surfaces-catalog", "amuse-company-profile"],
   },
   {
     id: "wardrobes",
@@ -192,7 +423,7 @@ export const DIVISIONS: Division[] = [
     title: "Custom Luxury Wardrobes & Dressing Rooms",
     subtitle: "Tailored millwork for every refined lifestyle",
     description:
-      "Architectural hinged, sliding, bi-fold, and walk-in wardrobe systems pairing tactile timber veneers and bronze-tinted glass shutters with precision-engineered hardware, glowing vertical LED channels, and bespoke interior organizers.",
+      "Architectural hinged, sliding, bi-fold, and walk-in wardrobe systems pairing tactile wooden veneers and bronze-tinted glass shutters with precision-engineered hardware, glowing vertical LED channels, and bespoke interior organizers.",
     image: "/images/cat-wardrobes.webp",
     imageAlt:
       "Opulent walk-in walnut luxury wardrobe dressing room with warm linear LED shelf lighting and brass island",
@@ -212,14 +443,15 @@ export const DIVISIONS: Division[] = [
     notableClients: ["Luxury Residences", "Hospitality Suites", "Developer Towers"],
     turntableCaption: "Illuminated Dressing Pavilion",
     turntableDetail:
-      "Open-bay walnut wardrobe with vertical warm amber LED rails, hanging rod, and floating drawer plinth.",
+      "Open-bay wooden wardrobe with vertical warm amber LED rails, hanging rod, and floating drawer plinth.",
+    catalogSlugs: ["sourcing-excellence-china", "woodmark-surfaces-catalog", "amuse-company-profile"],
   },
   {
     id: "flooring",
     index: "05",
     shortTitle: "Wooden Flooring",
-    title: "Engineered, Solid, Laminate & SPC Flooring",
-    subtitle: "Warm tones, wide planks & responsibly harvested timber",
+    title: "Engineered, Solid, Laminate & SPC Wooden Flooring",
+    subtitle: "Warm tones, wide planks & responsibly harvested wood",
     description:
       "Multi-layer engineered wooden flooring with real white oak veneer, classic solid hardwood, durable laminated planks, and waterproof SPC flooring — delivering natural underfoot warmth, micro-climate comfort, and rapid click-lock, glue-down, or floating installation.",
     image: "/images/cat-flooring.webp",
@@ -238,15 +470,15 @@ export const DIVISIONS: Division[] = [
       "SPC Waterproof",
     ],
     notableClients: [
-      "DLF – Club 4",
-      "IREO – The Corridor",
-      "Elan – The Presidential",
-      "Shushma Buildtech",
-      "Ajay Landmark Group",
+      "Luxury Clubhouses",
+      "Residential Corridors",
+      "Hospitality Suites",
+      "Executive Villas",
     ],
     turntableCaption: "Exploded 3-Ply Engineered Plank",
     turntableDetail:
-      "Interactive exploded cross-section: White Oak top veneer, cross-laid pine/poplar core, and transverse backing ply.",
+      "Interactive exploded cross-section: White Oak top veneer, cross-laid wooden core, and transverse backing ply.",
+    catalogSlugs: ["woodmark-surfaces-catalog"],
   },
   {
     id: "signage",
@@ -255,7 +487,7 @@ export const DIVISIONS: Division[] = [
     title: "Custom Architectural & Wayfinding Signage",
     subtitle: "Guiding visitors through iconic malls, hotels & campuses",
     description:
-      "Bespoke wayfinding totems, illuminated sky-signage, monolith pylons, and architectural branding installations merging crisp spatial legibility with enduring stone, brushed metal, warm timber, and weather-sealed LED engineering.",
+      "Bespoke wayfinding totems, illuminated sky-signage, monolith pylons, and architectural branding installations merging crisp spatial legibility with enduring stone, brushed metal, warm wood, and weather-sealed LED engineering.",
     image: "/images/cat-signage.webp",
     imageAlt:
       "Illuminated architectural wayfinding totem in dark walnut and brushed brass inside a luxury hotel lobby",
@@ -272,107 +504,163 @@ export const DIVISIONS: Division[] = [
       "Halo-Lit Facade",
     ],
     notableClients: [
-      "DLF",
-      "Emaar",
-      "Elan",
-      "Amrita",
-      "IREO",
-      "Godrej",
-      "Krisumi",
-      "Trident",
-      "32nd Milestone",
-      "Oberoi",
-      "Capital Group",
-      "Le Meridien",
-      "Radisson Blu",
+      "Luxury Malls",
+      "5-Star Hotels",
+      "Corporate Campuses",
+      "Healthcare & Townships",
     ],
     turntableCaption: "Backlit Wayfinding Monolith",
     turntableDetail:
       "Walnut and matte-bronze architectural pylon with luminous warm halo channel and brass edge trim.",
+    catalogSlugs: ["papersip-signage-portfolio"],
   },
   {
-    id: "hardware-lighting",
+    id: "strategic-sourced",
     index: "07",
-    shortTitle: "Hardware & Lighting",
-    title: "Premium Hardware & Sculptural Lighting",
-    subtitle: "The smallest details that define unforgettable spaces",
+    shortTitle: "Strategic Sourced Products",
+    title: "Strategic Sourced Architectural Products",
+    subtitle: "Bespoke lighting, monumental sculptures, artefacts, greenery & smart hardware",
     description:
-      "Architectural door hardware that pairs heavy-duty longevity with sculptural elegance — from concealed brass hinges and knurled levers to biometric smart locks — alongside bespoke chandeliers and crystal-and-metal lighting installations for grand lobbies and banquet halls.",
+      "Factory-direct global sourcing of high-impact specialty products that elevate signature projects — from Kinglong architectural chandeliers and biometric door hardware to monumental plated sculptures, artisan artefacts, and lifelike vertical greenery.",
     image: "/images/cat-lighting.webp",
     imageAlt:
-      "Cascading custom brushed brass and crystal chandelier illuminating a double-height walnut luxury lobby",
+      "Cascading custom brushed brass and crystal chandelier illuminating a double-height luxury architectural lobby",
     highlights: [
-      "Smart digital & biometric mortise locks, solid brass levers & knobs",
-      "3D concealed heavy-duty hinges, flush bolts & magnetic door stops",
-      "Custom double-height cascading crystal & warm metal chandeliers",
-      "Tailored lobby, banquet hall & flagship retail statement fixtures",
+      "Bespoke cascading chandeliers & linear luminaires (Kinglong Lighting)",
+      "Monumental mirror-steel & golden geometric sculptures for plazas & atriums",
+      "Curated articrafts, architectural hardware, biometric locks & concealed hinges",
+      "Maintenance-free artificial botanicals, indoor trees & living green walls",
     ],
     originsOrTypes: [
-      "Smart Locks",
-      "Brass Levers",
-      "Concealed Hinges",
-      "Bespoke Chandeliers",
-      "Lobby Pendants",
+      "Bespoke Lighting",
+      "Metal Sculptures",
+      "Articrafts",
+      "Vertical Greenery",
+      "Smart Hardware",
     ],
     notableClients: [
       "Grand Hotel Lobbies",
+      "Luxury Retail Atriums",
       "Banquet Halls",
-      "Luxury Residences",
-      "Upscale Retail",
+      "Flagship Campuses",
     ],
-    turntableCaption: "Cascading Brass Chandelier & Lock",
+    turntableCaption: "Strategic Sourcing Atelier Trio",
     turntableDetail:
-      "Multi-tier illuminated glass-and-brass chandelier suspended above a precision machined solid-brass plinth.",
+      "Cascading crystal chandelier, sculpted 24K golden geometric artwork, and precision brass hardware plinth.",
+    catalogSlugs: [
+      "amuse-lighting-portfolio",
+      "amuse-sculptures",
+      "amuse-articrafts",
+      "amuse-artificial-plants",
+      "sourcing-excellence-china",
+    ],
   },
   {
-    id: "facades-outdoors",
+    id: "furniture",
     index: "08",
-    shortTitle: "Facades, Outdoors & Cornices",
-    title: "Facades, Outdoor Living & PU Mouldings",
-    subtitle: "Sculptural building envelopes, open-sky lounges & classical trims",
+    shortTitle: "Outdoors & Indoor Furnitures",
+    title: "Outdoors & Indoor Furnitures",
+    subtitle: "Bespoke living, executive office, resort poolside & urban collections",
     description:
-      "Complete exterior and finishing solutions: lightweight parametric FRP facades, fast-install Quick Fix modular cladding, earthy terracotta rainscreens, sleek aluminium high-rise panels, weather-resistant teak resort furniture, and classical polyurethane (PU) cornices and mouldings.",
-    image: "/images/cat-facade.webp",
+      "Curated turnkey furniture collections crafted for contemporary residences, executive offices, five-star resorts, and architectural public realms — spanning sculptural indoor lounges, ergonomic corporate suites, modern poolside loungers, and durable street furnishings.",
+    image: "/images/cat-furniture-living.webp",
     imageAlt:
-      "Contemporary architectural building exterior featuring warm terracotta and curved parametric facade panels",
+      "Sunlit luxury villa pavilion connecting a contemporary bouclé indoor lounge seamlessly to modern poolside outdoor loungers",
     highlights: [
-      "FRP, Quick Fix modular, Terracotta & Aluminium facade systems",
-      "Weather-resistant teak & woven outdoor furniture for resorts & clubs",
-      "Lightweight classical PU cornices, wall frames, balusters & cove trims",
-      "Engineered to accelerate large-scale facade & finishing timelines",
+      "Indoor Living: sculptural bouclé sofas, marble tables & bespoke armchairs",
+      "Executive Office: boardroom tables, ergonomic seating & acoustic lounge pods",
+      "Modern Poolside & Resort: weather-resistant sun loungers & shaded dining sets",
+      "Urban & Street Furniture: architectural benches, planters & plaza installations",
     ],
     originsOrTypes: [
-      "FRP Facades",
-      "Quick Fix",
-      "Terracotta",
-      "Aluminium",
-      "Outdoor Furniture",
-      "PU Cornices",
+      "Indoor Living",
+      "Office Suites",
+      "Modern Poolside",
+      "Street & Plaza",
+      "Hospitality Lounges",
     ],
     notableClients: [
-      "High-Rise Commercial",
-      "Luxury Resorts & Clubs",
-      "Classical Villas",
+      "Luxury Residences",
+      "Corporate Headquarters",
+      "Resorts & Clubs",
+      "Public Plazas",
     ],
-    turntableCaption: "Parametric Facade & Crown Pavilion",
+    turntableCaption: "Indoor & Poolside Architectural Pavilion",
     turntableDetail:
-      "Twisted architectural louver ribs rising from a teak terrace deck crowned with stepped cornice moulding.",
+      "Curved sculptural lounge sofa, honed Calacatta marble coffee table, brass floor lamp, and modern poolside lounger.",
+    catalogSlugs: [
+      "amuse-indoor-furniture",
+      "amuse-office-furniture",
+      "amuse-street-furniture",
+    ],
+  },
+  {
+    id: "advertisement",
+    index: "09",
+    shortTitle: "Advertisement Services",
+    title: "360° Advertisement & Outdoor Media Services",
+    subtitle: "OOH billboards, DOOH LED displays, print, radio, retail & live events",
+    description:
+      "Delivered in collaboration with Papersip Company — a full-service one-stop advertising and brand-activation engine executing high-impact Out-of-Home (OOH) billboards, curved Digital LED displays, print and radio releases, retail wall murals, road shows, and experiential exhibitions.",
+    image: "/images/cat-advertisement.webp",
+    imageAlt:
+      "Monumental curved golden architectural DOOH LED display and backlit plaza lightbox totem at twilight",
+    highlights: [
+      "Out-of-Home (OOH): billboards, unipoles, gantries, building wraps & tri-vision",
+      "Digital OOH (DOOH): high-brightness curved architectural LED displays & glow boxes",
+      "Multi-Channel Media: newspaper print releases, radio campaigns & digital ads",
+      "Experiential & Retail: retail branding, wall art/murals, live events & road shows",
+    ],
+    originsOrTypes: [
+      "OOH Billboards",
+      "DOOH LED Displays",
+      "Print & Radio",
+      "Retail Branding",
+      "Events & Exhibitions",
+    ],
+    notableClients: [
+      "Real Estate Launches",
+      "Metropolitan Malls",
+      "National Retail Brands",
+      "Corporate Exhibitions",
+    ],
+    turntableCaption: "Architectural DOOH & Unipole Showcase",
+    turntableDetail:
+      "Curved illuminated 24K golden LED media screen, cantilevered highway unipole, and backlit retail lightbox.",
+    catalogSlugs: ["papersip-credentials", "papersip-signage-portfolio"],
   },
 ];
 
-export const MARBLE_C2S_STEPS = [
+export interface C2SPhoto {
+  src: string;
+  caption: string;
+}
+
+export interface C2SStep {
+  step: string;
+  title: string;
+  subtitle: string;
+  summary: string;
+  metric: string;
+  detail: string;
+  gallery: C2SPhoto[];
+}
+
+export const MARBLE_C2S_STEPS: C2SStep[] = [
   {
     step: "01",
     title: "Block Selection",
     subtitle: "Proactive size verification",
     summary:
-      "Botticino and exotic marble blocks are selected within the recommended dimensional range alongside client engineering teams (such as DLF) to maximize yield and minimize wastage before a single cut is made.",
+      "Botticino and exotic marble blocks are selected within the recommended dimensional range alongside client engineering teams to maximize yield and minimize wastage before a single cut is made.",
     metric: "Min. Wastage",
     detail: "Matched vein continuity across adjacent project zones & lobby grids.",
-    imagePrimary: "/images/c2s/stage-01-primary.webp",
-    imageSecondary: "/images/c2s/stage-01-secondary.webp",
-    captionPrimary: "Curated Botticino quarry blocks verified for dimensional yield",
-    captionSecondary: "Raw quarry blocks staged in recommended project sizes",
+    gallery: [
+      { src: "/images/c2s/stage-01-primary.webp", caption: "Curated Botticino quarry blocks verified for dimensional yield" },
+      { src: "/images/c2s/stage-01-secondary.webp", caption: "Raw quarry blocks staged in recommended project sizes" },
+      { src: "/images/c2s/stage-01-3.webp", caption: "On-site stone engineer inspecting & chalk-measuring raw blocks" },
+      { src: "/images/c2s/stage-01-4.webp", caption: "Batch-numbered Botticino quarry block verified for vein match" },
+    ],
   },
   {
     step: "02",
@@ -382,10 +670,12 @@ export const MARBLE_C2S_STEPS = [
       "Raw quarry blocks undergo industrial multi-block vacuum treatment — up to five simultaneously — drawing structural consolidation resin deep into microscopic natural fissures.",
     metric: "5 Blocks / Batch",
     detail: "Reinforces delicate exotic & Botticino stones prior to precision sawing.",
-    imagePrimary: "/images/c2s/stage-02-primary.webp",
-    imageSecondary: "/images/c2s/stage-02-secondary.webp",
-    captionPrimary: "Multi-block emerald vacuum sealing & resin consolidation bay",
-    captionSecondary: "Actual 5-block vacuum treatment in progress at plant",
+    gallery: [
+      { src: "/images/c2s/stage-02-primary.webp", caption: "Multi-block vacuum sealing & resin consolidation bay" },
+      { src: "/images/c2s/stage-02-secondary.webp", caption: "Actual 5-block vacuum treatment in progress at plant" },
+      { src: "/images/c2s/stage-02-4.webp", caption: "Industrial vacuum pump manifold & resin infusion lines on blocks" },
+      { src: "/images/c2s/stage-02-3.webp", caption: "Crane-rigged blocks prepared for high-pressure resin sealing" },
+    ],
   },
   {
     step: "03",
@@ -395,10 +685,12 @@ export const MARBLE_C2S_STEPS = [
       "Consolidated blocks move into heavy-duty gang-saw frames for precision slab processing, producing flat, structurally consistent architectural slabs ready for curing.",
     metric: "Calibrated Cut",
     detail: "Processed at our Chittorgarh facility near Rajasthan's premier quarry belt.",
-    imagePrimary: "/images/c2s/stage-03-primary.webp",
-    imageSecondary: "/images/c2s/stage-03-secondary.webp",
-    captionPrimary: "Multi-blade diamond gang-saw slicing uniform marble slabs",
-    captionSecondary: "Live industrial block slab-processing frame",
+    gallery: [
+      { src: "/images/c2s/stage-03-primary.webp", caption: "Multi-blade diamond gang-saw slicing uniform marble slabs" },
+      { src: "/images/c2s/stage-03-secondary.webp", caption: "Live industrial block slab-processing gang-saw frame" },
+      { src: "/images/c2s/stage-03-3.webp", caption: "Water-cooled steel blades cutting calibrated Botticino slabs" },
+      { src: "/images/c2s/stage-03-4.webp", caption: "Freshly sawn uniform Botticino slab bundle racked at plant" },
+    ],
   },
   {
     step: "04",
@@ -408,10 +700,12 @@ export const MARBLE_C2S_STEPS = [
       "Fresh slabs receive high-clarity structural epoxy treatment inside controlled multi-tier curing ovens, sealing micro-pores for enduring mirror luster and stain resistance.",
     metric: "Oven-Cured",
     detail: "Thermal chambers guarantee uniform bonding across the full slab face.",
-    imagePrimary: "/images/c2s/stage-04-primary.webp",
-    imageSecondary: "/images/c2s/stage-04-secondary.webp",
-    captionPrimary: "Automated vertical thermal epoxy curing chamber & rollers",
-    captionSecondary: "Calibrated Botticino slabs staged for epoxy treatment",
+    gallery: [
+      { src: "/images/c2s/stage-04-primary.webp", caption: "Automated vertical thermal epoxy curing chamber & rollers" },
+      { src: "/images/c2s/stage-04-secondary.webp", caption: "Calibrated Botticino slabs staged for epoxy treatment" },
+      { src: "/images/c2s/stage-04-3.webp", caption: "Technicians applying structural epoxy & backing mesh on conveyor" },
+      { src: "/images/c2s/stage-04-4.webp", caption: "Epoxy-stabilized slab stack checked for uniform resin fill" },
+    ],
   },
   {
     step: "05",
@@ -421,10 +715,12 @@ export const MARBLE_C2S_STEPS = [
       "Slabs pass through multi-head automated slab liner polishing machines, achieving an even architectural sheen and revealing true crystalline depth before tiling.",
     metric: "Multi-Head Polish",
     detail: "Consistent gloss reading across large commercial and residential batches.",
-    imagePrimary: "/images/c2s/stage-05-primary.webp",
-    imageSecondary: "/images/c2s/stage-05-secondary.webp",
-    captionPrimary: "Multi-head linear marble polishing conveyor & gloss finishing",
-    captionSecondary: "Pre-polishing slabs on automated slab liner machine",
+    gallery: [
+      { src: "/images/c2s/stage-05-primary.webp", caption: "Multi-head linear marble polishing conveyor & gloss finishing" },
+      { src: "/images/c2s/stage-05-secondary.webp", caption: "Pre-polishing slabs on automated PEDRINI liner machine" },
+      { src: "/images/c2s/stage-05-3.webp", caption: "Wet rotary abrasive heads refining crystalline marble sheen" },
+      { src: "/images/c2s/stage-05-4.webp", caption: "Finished high-gloss marble slabs inside Chittorgarh gallery" },
+    ],
   },
   {
     step: "06",
@@ -434,10 +730,12 @@ export const MARBLE_C2S_STEPS = [
       "Advanced CNC bridge-cutting machines with internal water cooling cut every tile to your exact architectural shape and dimension — delivered crated, labeled, and ready to lay.",
     metric: "Ready-to-Lay",
     detail: "Cuts on-site installation time dramatically with cleaner joints and less noise.",
-    imagePrimary: "/images/c2s/stage-06-primary.webp",
-    imageSecondary: "/images/c2s/stage-06-secondary.webp",
-    captionPrimary: "5-axis CNC bridge saw with internal water cooling",
-    captionSecondary: "Ready-to-lay Cut-to-Size Botticino tiles crated for dispatch",
+    gallery: [
+      { src: "/images/c2s/stage-06-primary.webp", caption: "5-axis CNC bridge saw with internal water cooling" },
+      { src: "/images/c2s/stage-06-secondary.webp", caption: "Ready-to-lay Cut-to-Size Botticino tiles crated for dispatch" },
+      { src: "/images/c2s/stage-06-3.webp", caption: "Internal water-cooled diamond blade cutting exact tile dimensions" },
+      { src: "/images/c2s/stage-06-4.webp", caption: "Precision CNC bridge-saw slicing calibrated tiles for pallet crating" },
+    ],
   },
 ];
 
@@ -452,7 +750,7 @@ export const DOOR_SPECS_TABS = [
     imageSecondary: "/images/authentic/door-infill-honeycomb.webp",
     specs: [
       {
-        name: "Solid Timber Strip Core",
+        name: "Solid Wooden Strip Core",
         note: "Maximum structural heft, screw-holding strength & natural acoustic dampening for grand main entrances.",
       },
       {
@@ -474,7 +772,7 @@ export const DOOR_SPECS_TABS = [
     label: "Frame Construction",
     title: "Multi-Chamber Frames & Architraves",
     description:
-      "Precision-extruded WPC and engineered laminated timber jamb profiles feature integrated acoustic perimeter gasket grooves and snap-fit adjustable architraves for seamless dry installation.",
+      "Precision-extruded WPC and engineered laminated wooden jamb profiles feature integrated acoustic perimeter gasket grooves and snap-fit adjustable architraves for seamless dry installation.",
     image: "/images/authentic/door-frame-wpc.webp",
     imageSecondary: "/images/authentic/door-frame-wood.webp",
     specs: [
@@ -483,7 +781,7 @@ export const DOOR_SPECS_TABS = [
         note: "100% moisture-proof, termite-proof hollow-ribbed composite profile for bathrooms and coastal climates.",
       },
       {
-        name: "Solid-Timber Wrapped Frame",
+        name: "Solid-Wood Wrapped Frame",
         note: "Finger-jointed kiln-dried hardwood core with real veneer wrap & concealed rubber acoustic drop seal.",
       },
       {
@@ -501,7 +799,7 @@ export const DOOR_SPECS_TABS = [
     label: "Export Crating",
     title: "Factory-Prepped Crated Logistics",
     description:
-      "Each pre-assembled door set is individually wrapped, foam-buffered, and secured inside reinforced Amuse-labeled timber export crates for damage-free ocean and road transit straight to project floors.",
+      "Each pre-assembled door set is individually wrapped, foam-buffered, and secured inside reinforced Amuse-labeled wooden export crates for damage-free ocean and road transit straight to project floors.",
     image: "/images/authentic/export-crates.webp",
     imageSecondary: "/images/authentic/factory-line.webp",
     specs: [
@@ -514,12 +812,12 @@ export const DOOR_SPECS_TABS = [
         note: "Protective foam sheeting and stretch-film shield high-gloss veneers during international shipping.",
       },
       {
-        name: "Reinforced Timber Crates",
+        name: "Reinforced Wooden Crates",
         note: "Custom slatted palletized crates allow clean forklift handling and vertical tower hoisting.",
       },
       {
         name: "Batch Traceability",
-        note: "Serialized Amuse Group dispatch tags track every shipment from millworks to installation.",
+        note: "Serialized Amuse Group dispatch tags track every shipment from millwork to installation.",
       },
     ],
   },
@@ -591,15 +889,15 @@ export const FLOORING_TYPES = [
       "Real oak top layer protected with multi-coat lacquer or oil",
       "Cross-laid pine/poplar middle core prevents cupping & warping",
       "Glue-down, nail-down, or instant floating click installation",
-      "Ideal for Indian humidity & compatible with heated subfloors",
+      "Ideal for humid climates & compatible with heated subfloors",
     ],
   },
   {
     id: "solid",
     name: "Solid Hardwood",
-    badge: "Heirloom Timber",
+    badge: "Heirloom Wood",
     summary:
-      "Milled from a single continuous plank of responsibly harvested timber — offering timeless acoustic richness and the ability to be refinished across generations.",
+      "Milled from a single continuous plank of responsibly harvested wood — offering timeless acoustic richness and the ability to be refinished across generations.",
     points: [
       "100% solid architectural hardwood throughout plank thickness",
       "Deep authentic cathedral grain & warm natural patina",
@@ -612,7 +910,7 @@ export const FLOORING_TYPES = [
     name: "Laminated Flooring",
     badge: "High-Traffic Value",
     summary:
-      "High-density fiberboard core fused with scratch-resistant timber-grain aesthetics — delivering rapid installation and effortless upkeep across residential towers.",
+      "High-density fiberboard core fused with scratch-resistant wood-grain aesthetics — delivering rapid installation and effortless upkeep across residential towers.",
     points: [
       "Abrasion-resistant wear surface ideal for busy family rooms",
       "Wide palette from Grey Oak & Rustic Brown to Natural Oak",
@@ -638,10 +936,10 @@ export const FLOORING_TYPES = [
 export const FACTORIES = [
   {
     id: "china",
-    label: "China Millworks",
+    label: "China Millwork",
     badge: "Homely Doors · KIWAAD",
     title: "China Wooden Manufacturing Factory",
-    location: "Precision Millworks Hub, China",
+    location: "Precision Millwork Hub, China",
     image: "/images/authentic/china-factory.webp",
     secondaryImage: "/images/authentic/factory-line.webp",
     description:
@@ -670,23 +968,6 @@ export const FACTORIES = [
       "Direct proximity to Rajasthan's premier quarry corridors",
     ],
   },
-  {
-    id: "clapa",
-    label: "Clapa Floor Master",
-    badge: "Laser Screeding Tech",
-    title: "Clapa Floor Master — Automatic Screeding",
-    location: "On-Site Floor Engineering",
-    image: "/images/authentic/clapa-machine.webp",
-    secondaryImage: "/images/authentic/marble-onyx-project.webp",
-    description:
-      "Future-ready laser-guided automatic floor screeding ensures perfectly level subfloors before precious marble slabs or engineered timber planks are laid — eliminating shrinkage cracks, cupping at corners, and costly rework.",
-    highlights: [
-      "Up to 100 m² per hour during continuous operation",
-      "Laser-guided precision leveling across 10–20 meter spans",
-      "Only 30 minutes to train a new operator into a specialist",
-      "Eliminates shrinkage cracks & cupping; boosts substrate thermal efficiency",
-    ],
-  },
 ];
 
 export interface GlobalHub {
@@ -696,7 +977,7 @@ export interface GlobalHub {
   lat: number;
   lng: number;
   focus: string;
-  members: { name: string; title: string; photo?: string }[];
+  operations: { title: string; detail: string }[];
 }
 
 export const GLOBAL_HUBS: GlobalHub[] = [
@@ -706,22 +987,24 @@ export const GLOBAL_HUBS: GlobalHub[] = [
     role: "Headquarters & Stone Plant",
     lat: 28.46,
     lng: 77.29,
-    focus: "Faridabad HQ, Gurugram Registered Office & Chittorgarh Marble/Granite CNC Facility.",
-    members: [
-      { name: "Faridabad HQ & Gurugram", title: "Strategic Leadership & Client Projects" },
-      { name: "Chittorgarh Plant", title: "Marble Processing & Cut-to-Size Hub" },
+    focus:
+      "Faridabad Head Office overseeing global architectural procurement alongside our dedicated Chittorgarh Marble & Granite CNC Cut-to-Size processing facility.",
+    operations: [
+      { title: "Faridabad Head Office", detail: "Strategic Leadership, Sampling Desk & Turnkey Project Delivery" },
+      { title: "Chittorgarh Stone Plant", detail: "Block Vacuuming, Gang-Sawing, Oven Epoxy & CNC Cut-to-Size" },
     ],
   },
   {
     id: "china",
     country: "China",
-    role: "Millworks & Door Factory",
+    role: "Millwork & Manufacturing Hub",
     lat: 30.27,
     lng: 120.15,
-    focus: "Pre-assembled modular wooden doors, bespoke kitchens, wardrobes, hardware & facade sourcing.",
-    members: [
-      { name: "Jessica Ni", title: "China Sourcing Director", photo: "/images/team/jessica-ni.webp" },
-      { name: "Chris Wok", title: "Millworks & QA Lead", photo: "/images/team/chris-wok.webp" },
+    focus:
+      "Dedicated automated wooden millwork plants and factory-direct sourcing desks for modular doors, European kitchens, wardrobes, lighting, furniture, and architectural hardware.",
+    operations: [
+      { title: "Automated Millwork Facility", detail: "KIWAAD Modular Doors, Kitchens & Bespoke Cabinetry Lines" },
+      { title: "Strategic Sourcing & QA Desk", detail: "Pre-Shipment Factory Audits, Lighting & Export Crating" },
     ],
   },
   {
@@ -730,10 +1013,11 @@ export const GLOBAL_HUBS: GlobalHub[] = [
     role: "Exotic Marble & Quarries",
     lat: 44.08,
     lng: 10.1,
-    focus: "Direct quarry block inspection for Botticino, Calacatta, and rare Italian natural marble.",
-    members: [
-      { name: "Paolo Castro", title: "Italy Quarry Specialist", photo: "/images/team/paolo-castro.webp" },
-      { name: "Paolo Tregambe", title: "Italian Stone Inspection", photo: "/images/team/paolo-tregambe.webp" },
+    focus:
+      "Direct quarry block inspection and curation across Carrara, Verona, and northern Italian stone basins for Botticino, Calacatta Gold, and rare veined marble.",
+    operations: [
+      { title: "Quarry Block Curation", detail: "Vein-Matched Botticino, Calacatta & Statuario Selection" },
+      { title: "Pre-Export Quality Inspection", detail: "Structural Verification & Dimensional Yield Sign-Off" },
     ],
   },
   {
@@ -742,9 +1026,11 @@ export const GLOBAL_HUBS: GlobalHub[] = [
     role: "Mediterranean Stone Desk",
     lat: 38.48,
     lng: -0.77,
-    focus: "Direct procurement of Spanish marble blocks, slabs, and architectural stone finishes.",
-    members: [
-      { name: "Carmen Marcosan", title: "Spain Sourcing Lead", photo: "/images/team/carmen-marcosan.webp" },
+    focus:
+      "Direct procurement of Spanish marble blocks, contemporary architectural slabs, and warm Mediterranean natural stone finishes for luxury interiors.",
+    operations: [
+      { title: "Iberian Quarry Procurement", detail: "Crema Marfil, Dark Emperador & Signature Spanish Slabs" },
+      { title: "Batch Grading & Dispatch", detail: "Shade Consistency Sorting & Container Consolidation" },
     ],
   },
   {
@@ -753,9 +1039,11 @@ export const GLOBAL_HUBS: GlobalHub[] = [
     role: "White Marble Quarries",
     lat: 41.15,
     lng: 24.14,
-    focus: "Hand-selected crystalline Greek marble sourced directly from heritage Mediterranean quarries.",
-    members: [
-      { name: "Vangalis", title: "Greece Quarry Partner", photo: "/images/team/vangalis.webp" },
+    focus:
+      "Hand-selected crystalline white and veined Greek marble sourced directly from heritage Mediterranean mountain quarries for luxury lobbies and residences.",
+    operations: [
+      { title: "Crystalline White Stone Sourcing", detail: "Volakas, Thassos & Heritage Greek Quarry Blocks" },
+      { title: "Slab & Block Inspection", detail: "Translucency, Grain Density & Crack-Free Lot Approval" },
     ],
   },
   {
@@ -764,9 +1052,11 @@ export const GLOBAL_HUBS: GlobalHub[] = [
     role: "Anatolian Stone & Onyx",
     lat: 38.75,
     lng: 30.54,
-    focus: "Exclusive sourcing of Turkish marble, travertine, and backlit onyx blocks & slabs.",
-    members: [
-      { name: "Van Murat", title: "Turkey Operations Lead", photo: "/images/team/van-murat.webp" },
+    focus:
+      "Exclusive sourcing of Anatolian marble, honed travertine, and dramatic backlit onyx blocks and slabs tailored for hospitality and residential statements.",
+    operations: [
+      { title: "Onyx & Travertine Curation", detail: "Backlit Exotic Onyx, Warm Beige Marble & Travertine" },
+      { title: "Port Logistics Coordination", detail: "Direct Quarry-to-Port Crating & Maritime Scheduling" },
     ],
   },
   {
@@ -775,53 +1065,32 @@ export const GLOBAL_HUBS: GlobalHub[] = [
     role: "Middle East Sourcing",
     lat: 23.58,
     lng: 58.38,
-    focus: "Omani beige marble supply, GCC logistics coordination, and regional hospitality projects.",
-    members: [
-      { name: "Shaikh Hussain Al Lawati", title: "Oman & GCC Partner", photo: "/images/team/shaikh-hussain.webp" },
+    focus:
+      "Direct supply of signature Omani beige marble, GCC trade coordination, and rapid maritime dispatch serving landmark developments across the region.",
+    operations: [
+      { title: "Omani Marble Supply", detail: "Uniform Warm Beige Marble Blocks & Large-Format Slabs" },
+      { title: "GCC Logistics Desk", detail: "Regional Hospitality Fulfillment & Freight Coordination" },
     ],
   },
   {
     id: "se-asia",
     country: "Malaysia & SE Asia",
-    role: "Timber & Regional Sourcing",
+    role: "Wood & Regional Sourcing",
     lat: 14.05,
     lng: 108.27,
-    focus: "Regional presence across Malaysia and Southeast Asia supporting timber, stone & outdoor collections.",
-    members: [
-      { name: "Teresa", title: "Southeast Asia Desk", photo: "/images/team/teresa.webp" },
+    focus:
+      "Regional sourcing presence across Malaysia and Southeast Asia supporting sustainably harvested wooden veneers, engineered flooring, and modern outdoor collections.",
+    operations: [
+      { title: "Regional Wood & Flooring Desk", detail: "Engineered Planks, Veneers & Modern Outdoor Furnishings" },
+      { title: "Export Inspection Hub", detail: "Moisture Verification, Finish Auditing & Container Loading" },
     ],
   },
 ];
 
-export const ESTEEMED_CLIENTS = [
-  { name: "DLF", subtitle: "Building India" },
-  { name: "EMAAR", subtitle: "India" },
-  { name: "Oberoi", subtitle: "Hotels & Resorts" },
-  { name: "THE LEELA", subtitle: "Palaces · Hotels · Resorts" },
-  { name: "Godrej", subtitle: "Properties" },
-  { name: "Signature Global", subtitle: "Real Estate" },
-  { name: "GMR Group", subtitle: "Infrastructure & Airports" },
-  { name: "ELAN", subtitle: "Building the Future" },
-  { name: "Brookfield", subtitle: "India Real Estate Trust" },
-  { name: "Hines", subtitle: "Global Real Estate" },
-  { name: "BLACKSTONE", subtitle: "Institutional Partner" },
-  { name: "WHITELAND", subtitle: "Global Outlook" },
-  { name: "KRISUMI", subtitle: "Corporation" },
-  { name: "M3M", subtitle: "Luxury Developments" },
-  { name: "KALPATARU", subtitle: "Real Estate" },
-  { name: "Hero Homes", subtitle: "Residential" },
-  { name: "IREO", subtitle: "The Big Multiplier" },
-  { name: "AMRITA", subtitle: "Hospital Faridabad" },
-  { name: "Trident", subtitle: "Hotels" },
-  { name: "32nd Milestone", subtitle: "Gurugram" },
-  { name: "Le MERIDIEN", subtitle: "Hospitality" },
-  { name: "Radisson Blu", subtitle: "Hospitality" },
-];
-
 export const HERO_METRICS = [
   { value: "8+", label: "Nations across our global network" },
-  { value: "20+", label: "Landmark developers & hotel brands" },
-  { value: "8", label: "Integrated architectural divisions" },
+  { value: "20+", label: "Global developers, dealers & hotel brands" },
+  { value: "9", label: "Integrated architectural divisions" },
   { value: "100%", label: "End-to-end quarry-to-site curation" },
 ];
 
@@ -832,18 +1101,18 @@ export const FAQS = [
   },
   {
     q: "Are A-Muse modular wooden doors supplied pre-assembled with frames?",
-    a: "Yes. Our modular door systems — spanning Veneer, High-Gloss Veneer, Steel-Wooden, WPC, HPL, LVL, and Louvered styles — are delivered pre-assembled with matching multi-chamber WPC or engineered timber frames, acoustic perimeter seals, and CNC-prepared hardware mortises for clean, rapid installation.",
+    a: "Yes. Our modular door systems — spanning Veneer, High-Gloss Veneer, Steel-Wooden, WPC, HPL, LVL, and Louvered styles — are delivered pre-assembled with matching multi-chamber WPC or engineered wooden frames, acoustic perimeter seals, and CNC-prepared hardware mortises for clean, rapid installation.",
   },
   {
     q: "Which countries does Amuse Group source marble and architectural materials from?",
-    a: "We maintain an active global footprint and on-ground teams across India, China, Italy, Greece, Turkey, Oman, Malaysia, and Spain — plus direct exotic marble imports from Brazil and dedicated manufacturing plants in China (millworks) and Chittorgarh, Rajasthan (stone).",
+    a: "We maintain an active global footprint and dedicated hubs across India, China, Italy, Greece, Turkey, Oman, Malaysia, and Spain — plus direct exotic marble imports from Brazil and dedicated manufacturing plants in China (millwork) and Chittorgarh, Rajasthan (stone).",
   },
   {
-    q: "Which type of wooden flooring is best for humid Indian climates?",
+    q: "Which type of wooden flooring is best for humid climates?",
     a: "For authentic natural wood with superior dimensional stability, we recommend our 3-ply Engineered Wooden Flooring (real white oak top layer bonded over a cross-laid pine/poplar core). For 100% waterproof high-moisture spaces, our rigid-core SPC Wooden Flooring is ideal.",
   },
   {
-    q: "Can Amuse Group handle both luxury private residences and multi-tower developer contracts?",
-    a: "Absolutely. We execute bespoke residential interiors as well as high-volume turnkey supplies for India's most prestigious developers and hospitality groups including DLF, Emaar, Oberoi, The Leela, Godrej Properties, Elan, Krisumi, M3M, IREO, and Kalpataru.",
+    q: "Can Amuse Group handle both luxury residences and large-scale global dealer or developer contracts?",
+    a: "Absolutely. Across our nine divisions — from imported marble, modular wooden doors, kitchens, wardrobes, and flooring to strategic sourced products, indoor & outdoor furnitures, architectural signage, and 360° advertisement services — we execute bespoke residences as well as multi-tower commercial and hospitality supplies.",
   },
 ];

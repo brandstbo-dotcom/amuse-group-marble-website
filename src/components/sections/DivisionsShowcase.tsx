@@ -4,45 +4,50 @@ import React, { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
 import {
+  ArrowUpRight,
+  BookOpen,
+  Check,
+  X,
   Gem,
   DoorOpen,
   UtensilsCrossed,
   Shirt,
   Layers,
   Signpost,
-  LampCeiling,
-  Building2,
-  Check,
-  ArrowUpRight,
-  X,
+  Sparkles,
+  Sofa,
+  Megaphone,
 } from "lucide-react";
 import { DIVISIONS, type Division, type DivisionId } from "@/lib/data";
 import { asset, cn } from "@/lib/utils";
 
 const MaterialTurntable3D = dynamic(
-  () => import("@/components/three/MaterialTurntable3D").then((m) => m.MaterialTurntable3D),
+  () =>
+    import("@/components/three/MaterialTurntable3D").then(
+      (m) => m.MaterialTurntable3D
+    ),
   {
     ssr: false,
     loading: () => (
-      <div className="gallery-card flex h-[450px] items-center justify-center rounded-2xl bg-[#f3f0ea] sm:h-[530px] sm:rounded-3xl lg:h-[620px]">
-        <div className="text-center">
-          <div className="mx-auto h-9 w-9 animate-spin rounded-full border-2 border-[#14100c]/15 border-t-[#7e5b24]" />
-          <p className="mt-3 text-xs text-[#574f47]">Preparing 3D material turntable…</p>
-        </div>
+      <div className="gallery-card-elevated flex h-[440px] w-full flex-col items-center justify-center rounded-2xl bg-[#f7f2e8] p-8 text-center sm:h-[520px] sm:rounded-3xl lg:h-[620px]">
+        <div className="h-9 w-9 animate-spin rounded-full border-2 border-[#14100c]/15 border-t-[#b88424]" />
+        <p className="mt-4 font-display text-xl text-[#14100c]">Preparing 3D Material Studio</p>
+        <p className="mt-1 text-xs text-[#645c53]">Loading calibrated surfaces and golden lighting…</p>
       </div>
     ),
   }
 );
 
-const DIVISION_ICONS: Record<DivisionId, typeof Gem> = {
+const DIVISION_ICONS: Record<DivisionId, React.ElementType> = {
   marble: Gem,
   doors: DoorOpen,
   kitchens: UtensilsCrossed,
   wardrobes: Shirt,
   flooring: Layers,
   signage: Signpost,
-  "hardware-lighting": LampCeiling,
-  "facades-outdoors": Building2,
+  "strategic-sourced": Sparkles,
+  furniture: Sofa,
+  advertisement: Megaphone,
 };
 
 export function DivisionsShowcase() {
@@ -76,23 +81,33 @@ export function DivisionsShowcase() {
     };
   }, [detailDivision]);
 
+  const openDivisionCatalog = (divisionId: DivisionId) => {
+    window.dispatchEvent(new CustomEvent("amuse:open-catalog", { detail: { divisionId } }));
+  };
+
+  const goToInquiry = (shortTitle: string) => {
+    setDetailDivision(null);
+    window.dispatchEvent(new CustomEvent("amuse:prefill-inquiry", { detail: shortTitle }));
+    document.getElementById("inquiry-form")?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
     <section id="collections" className="relative py-10 sm:py-12 lg:py-14">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
         {/* Header */}
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <p className="eyebrow-label">Eight integrated architectural divisions</p>
+            <p className="eyebrow-label">Nine integrated architectural divisions</p>
             <h2 className="mt-2.5 font-display text-[clamp(2.1rem,4.1vw,3.5rem)] font-medium leading-[1.04] tracking-[-0.02em] text-[#14100c]">
               Interiors &amp; surfaces crafted with precision
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-[#4a433c] sm:text-[15px]">
-            Click any division to inspect, rotate, and zoom its detailed 3D architectural model or explore full project specifications.
+            Click any division to inspect, rotate, and zoom its detailed 3D architectural model or preview and download its official PDF catalog.
           </p>
         </div>
 
-        {/* Main Split Grid: Sticky 3D Turntable + Click-Only Wooden Veneer Selector Tabs */}
+        {/* Main Split Grid: Sticky 3D Turntable + Click-Only 9 Division Selector Tabs */}
         <div className="mt-8 grid min-w-0 grid-cols-1 gap-7 lg:grid-cols-12 lg:items-start lg:gap-9">
           {/* 3D Turntable Stage (right on desktop, top on mobile) */}
           <div className="min-w-0 lg:sticky lg:top-24 lg:order-2 lg:col-span-6">
@@ -104,16 +119,17 @@ export function DivisionsShowcase() {
             />
           </div>
 
-          {/* Interactive Wooden Veneer Tabs + Active Spec Card */}
+          {/* Interactive Click-Only Marble & Gold Tabs + Active Spec Card */}
           <div className="min-w-0 lg:order-1 lg:col-span-6">
             <div
               role="tablist"
               aria-label="Amuse Group architectural divisions"
               className="grid grid-cols-1 gap-2.5 sm:grid-cols-2"
             >
-              {DIVISIONS.map((div) => {
+              {DIVISIONS.map((div, idx) => {
                 const isSelected = div.id === active.id;
                 const Icon = DIVISION_ICONS[div.id];
+                const spanFullOnLastOdd = idx === DIVISIONS.length - 1 && DIVISIONS.length % 2 === 1;
                 return (
                   <button
                     key={div.id}
@@ -124,7 +140,10 @@ export function DivisionsShowcase() {
                     aria-controls={`panel-${div.id}`}
                     data-active={isSelected ? "true" : "false"}
                     onClick={() => setActiveId(div.id)}
-                    className="wood-tab-3d flex items-center gap-3 rounded-xl px-3.5 py-3 text-left"
+                    className={cn(
+                      "wood-tab-3d flex items-center gap-3 rounded-xl px-3.5 py-3 text-left",
+                      spanFullOnLastOdd && "sm:col-span-2"
+                    )}
                   >
                     <span
                       aria-hidden="true"
@@ -224,12 +243,14 @@ export function DivisionsShowcase() {
                       <span>View project references</span>
                       <ArrowUpRight size={15} aria-hidden="true" />
                     </button>
-                    <a
-                      href="#contact"
-                      className="wood-btn-secondary rounded-xl px-4.5 py-2.5 text-sm"
+                    <button
+                      type="button"
+                      onClick={() => openDivisionCatalog(active.id)}
+                      className="wood-btn-secondary rounded-xl px-5 py-2.5 text-sm"
                     >
-                      Enquire for this line
-                    </a>
+                      <BookOpen size={15} aria-hidden="true" />
+                      <span>Catalog</span>
+                    </button>
                   </div>
                 </div>
               </motion.article>
@@ -302,7 +323,7 @@ export function DivisionsShowcase() {
 
             <div className="surface-stone mt-3.5 rounded-xl border border-[#14100c]/8 p-4 sm:p-5">
               <h4 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7e5b24]">
-                Landmark developments &amp; applications
+                Signature applications
               </h4>
               <div className="mt-2.5 flex flex-wrap gap-2">
                 {detailDivision.notableClients.map((c) => (
@@ -319,18 +340,23 @@ export function DivisionsShowcase() {
             <div className="mt-6 flex flex-wrap justify-end gap-3">
               <button
                 type="button"
-                onClick={() => setDetailDivision(null)}
+                onClick={() => {
+                  const id = detailDivision.id;
+                  setDetailDivision(null);
+                  openDivisionCatalog(id);
+                }}
                 className="wood-btn-secondary rounded-xl px-4.5 py-2.5 text-sm"
               >
-                Close
+                <BookOpen size={15} aria-hidden="true" />
+                <span>Catalog</span>
               </button>
-              <a
-                href="#contact"
-                onClick={() => setDetailDivision(null)}
+              <button
+                type="button"
+                onClick={() => goToInquiry(detailDivision.shortTitle)}
                 className="wood-btn-primary rounded-xl px-5 py-2.5 text-sm"
               >
-                Request samples &amp; pricing
-              </a>
+                Request sampling &amp; pricing
+              </button>
             </div>
           </div>
         </div>

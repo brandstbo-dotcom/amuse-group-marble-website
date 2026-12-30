@@ -55,21 +55,27 @@ const GALLERY_ITEMS = [
   },
   {
     src: "/images/cat-outdoor.webp",
-    title: "Teak Poolside Collections",
+    title: "Modern Poolside Collections",
     category: "Lifestyle Outdoors",
     span: "lg:col-span-4",
   },
   {
-    src: "/images/cat-cornices.webp",
-    title: "Classical PU Cornices & Mouldings",
-    category: "Architectural Trims",
-    span: "lg:col-span-6",
+    src: "/images/cat-furniture-living.webp",
+    title: "Bespoke Indoor & Resort Living",
+    category: "Outdoors & Indoor Furnitures",
+    span: "lg:col-span-4",
+  },
+  {
+    src: "/images/cat-advertisement.webp",
+    title: "Architectural DOOH & Brand Media",
+    category: "Advertisement Services",
+    span: "lg:col-span-4",
   },
   {
     src: "/images/cat-marble.webp",
     title: "Imported Exotic Marble Slabs",
     category: "Natural Stone",
-    span: "lg:col-span-6",
+    span: "lg:col-span-4",
   },
 ];
 
@@ -100,7 +106,7 @@ export function SignatureGallerySection() {
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <p className="eyebrow-label">Curated architectural lookbook</p>
+            <p className="eyebrow-label">Strategic Sourcing Lookbook</p>
             <h2 className="mt-2.5 font-display text-[clamp(2.1rem,4vw,3.45rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[#14100c]">
               Every surface, every room, one cohesive hand
             </h2>

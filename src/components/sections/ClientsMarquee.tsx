@@ -42,11 +42,11 @@ export function ClientsMarquee() {
           <div className="max-w-2xl">
             <p className="eyebrow-label">Esteemed partners &amp; developments</p>
             <h2 className="mt-2.5 font-display text-[clamp(1.95rem,3.6vw,3rem)] font-medium leading-[1.06] tracking-[-0.02em] text-[#14100c]">
-              Trusted by India&apos;s most iconic real estate &amp; hospitality names
+              Trusted by global dealers, developers &amp; hospitality leaders
             </h2>
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-[#574f47]">
-            Hover over any partner emblem to reveal its full colour mark across our portfolio of landmark developers and five-star hospitality groups.
+            Hover over any partner emblem to reveal its full colour mark across our portfolio of global dealers, landmark developers, and five-star hospitality groups.
           </p>
         </div>
 
@@ -71,7 +71,7 @@ export function ClientsMarquee() {
         </div>
 
         <p className="mt-4 text-center text-xs tracking-[0.01em] text-[#645c53] sm:text-left">
-          Additional signature supplies include Trident Hotels, Le Méridien, Radisson Blu, and 32nd Milestone Gurugram.
+          Trusted across premier residential developments, global dealer networks, and five-star hospitality destinations.
         </p>
       </div>
     </section>

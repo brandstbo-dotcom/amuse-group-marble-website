@@ -2,12 +2,12 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Factory, Hammer, Gauge, Check, MapPin } from "lucide-react";
+import { Factory, Hammer, Check, MapPin } from "lucide-react";
 import { FACTORIES } from "@/lib/data";
 import { TiltWoodCard } from "@/components/ui/TiltWoodCard";
 import { asset } from "@/lib/utils";
 
-const FACTORY_ICONS = [Factory, Hammer, Gauge];
+const FACTORY_ICONS = [Factory, Hammer];
 
 export function FactoriesSection() {
   const [activeId, setActiveId] = useState(FACTORIES[0].id);
@@ -20,20 +20,20 @@ export function FactoriesSection() {
           <div className="max-w-xl">
             <p className="eyebrow-label">Workforce, factories &amp; machinery</p>
             <h2 className="mt-2.5 font-display text-[clamp(2.05rem,3.9vw,3.3rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[#14100c]">
-              Strength behind the stone &amp; timber
+              Strength behind the stone &amp; wooden craft
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#4a433c] sm:text-base">
-              Owned &amp; dedicated manufacturing power in China and Chittorgarh, Rajasthan — backed by laser-guided on-site floor screeding technology for flawless execution at scale.
+              Owned &amp; dedicated manufacturing power in China and Chittorgarh, Rajasthan — ensuring factory-direct precision from raw stone blocks to automated wooden millwork.
             </p>
           </div>
 
           <div
             role="tablist"
-            aria-label="Amuse Group factories and machinery"
+            aria-label="Amuse Group factories"
             className="surface-stone inline-flex shrink-0 flex-wrap gap-2 rounded-2xl border border-[#14100c]/10 p-2 lg:flex-nowrap"
           >
             {FACTORIES.map((fac, idx) => {
-              const Icon = FACTORY_ICONS[idx];
+              const Icon = FACTORY_ICONS[idx] ?? Factory;
               const isSel = fac.id === current.id;
               return (
                 <button
@@ -87,24 +87,6 @@ export function FactoriesSection() {
                     </li>
                   ))}
                 </ul>
-
-                {current.id === "clapa" && (
-                  <div className="mt-6 grid grid-cols-3 gap-2.5">
-                    {[
-                      { v: "100 m²/h", k: "Continuous rate" },
-                      { v: "30 min", k: "Operator training" },
-                      { v: "10–20 m", k: "Laser span" },
-                    ].map((stat) => (
-                      <div
-                        key={stat.k}
-                        className="surface-stone rounded-xl border border-[#14100c]/8 p-3 text-center"
-                      >
-                        <p className="font-display text-xl font-semibold text-[#14100c]">{stat.v}</p>
-                        <p className="mt-0.5 text-[11px] text-[#574f47]">{stat.k}</p>
-                      </div>
-                    ))}
-                  </div>
-                )}
               </div>
 
               <div className="grid gap-4 sm:grid-cols-12 lg:col-span-7">
@@ -115,11 +97,7 @@ export function FactoriesSection() {
                     width={900}
                     height={640}
                     loading="lazy"
-                    className={
-                      current.id === "clapa"
-                        ? "aspect-[4/3] w-full rounded-xl bg-[#f3f0ea] object-contain p-4"
-                        : "aspect-[4/3] w-full rounded-xl object-cover"
-                    }
+                    className="aspect-[4/3] w-full rounded-xl object-cover"
                   />
                 </TiltWoodCard>
                 <TiltWoodCard className="p-2 sm:col-span-4">
